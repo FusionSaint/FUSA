@@ -1,0 +1,986 @@
+{
+ "_about": "Overwatch Season 6 crew desk data for /ow. Edit this file after a patch: move heroes between tiers, change perks, update checked dates and the changes text. Tiers S-B checked 2026-12-21, C-D 2026-12-22, after the Dec 18 2026 patch. 5v5 Role Queue.",
+ "checked": {
+  "tiers": "Dec 21-22, 2026 (after the Dec 18 patch)",
+  "perks": "Dec 21-22, 2026",
+  "settings": "Dec 18, 2026"
+ },
+ "tank": {
+  "S": [
+   {
+    "id": "junker-queen",
+    "n": "Junker Queen",
+    "sub": "Stalwart",
+    "m": "",
+    "mn": {
+     "p": "Rampant Charge",
+     "e": "Rampage makes you Unstoppable and cuts cooldowns 6s",
+     "c": false
+    },
+    "mj": {
+     "p": "Savage Satiation",
+     "e": "Carnage hits heal you for 100% of their damage",
+     "c": true
+    },
+    "sw": "Willy-Willy if hard CC keeps stopping Carnage. Battle Shout into Moira or Sombra."
+   },
+   {
+    "id": "reinhardt",
+    "n": "Reinhardt",
+    "sub": "Stalwart",
+    "m": "",
+    "mn": {
+     "p": "Crusader's Resolve",
+     "e": "Health regen starts 75% sooner while shielding",
+     "c": true
+    },
+    "mj": {
+     "p": "Shield Slam",
+     "e": "Swing the hammer with Barrier Field still up",
+     "c": true
+    },
+    "sw": "Crusader's Fire + Ignited Fury into poke: Pharah, Echo, Junkrat."
+   }
+  ],
+  "A": [
+   {
+    "id": "domina",
+    "n": "Domina",
+    "sub": "Stalwart",
+    "m": "",
+    "mn": {
+     "p": "Extended Power",
+     "e": "Photon Magnum range +20%",
+     "c": false
+    },
+    "mj": {
+     "p": "Corporate Retreat",
+     "e": "Move Barrier Array once after placing it",
+     "c": true
+    },
+    "sw": "Disruptive Detonation to slow enemy tank engages."
+   }
+  ],
+  "B": [
+   {
+    "id": "winston",
+    "n": "Winston",
+    "sub": "Initiator",
+    "m": "",
+    "mn": {
+     "p": "Electric Charge",
+     "e": "+7% move speed per enemy hit, up to 30%",
+     "c": true
+    },
+    "mj": {
+     "p": "Revitalizing Barrier",
+     "e": "Bubble heals allies inside 30 HP/s",
+     "c": false
+    },
+    "sw": "Heavy Landing + Chain Lightning into Mauga, Roadhog, Junker Queen."
+   },
+   {
+    "id": "doomfist",
+    "n": "Doomfist",
+    "sub": "Initiator",
+    "m": "?",
+    "mn": {
+     "p": "Survival of the Fittest",
+     "e": "25 overhealth per elimination",
+     "c": true
+    },
+    "mj": {
+     "p": "Power Matrix",
+     "e": "Power Block absorbs projectiles for 0.8s",
+     "c": false
+    },
+    "sw": "One-Two when you need to make solo plays."
+   }
+  ],
+  "C": [
+   {
+    "id": "sigma",
+    "n": "Sigma",
+    "sub": "Stalwart",
+    "m": "",
+    "mn": {
+     "p": "Hyper Regeneration",
+     "e": "Hypersphere damage restores barrier health",
+     "c": false
+    },
+    "mj": {
+     "p": "Levitation",
+     "e": "Hold jump to float briefly",
+     "c": false
+    },
+    "sw": "Kinetic Cycle into dive or brawl tanks; Hyper Strike into close-range kits."
+   },
+   {
+    "id": "dmon",
+    "n": "D.Mon",
+    "sub": "Stalwart",
+    "m": "",
+    "mn": {
+     "p": "Beast Within",
+     "e": "Saber hits heal your Power Barrier",
+     "c": false
+    },
+    "mj": {
+     "p": "Overstrike",
+     "e": "Surging Strike gains lifesteal",
+     "c": false
+    },
+    "sw": "Focused Fusion when enemies kite you at range."
+   },
+   {
+    "id": "ramattra",
+    "n": "Ramattra",
+    "sub": "Stalwart",
+    "m": "u",
+    "mn": {
+     "p": "Prolonged Barrier",
+     "e": "Bigger, longer Void Barrier",
+     "c": true
+    },
+    "mj": {
+     "p": "Void Surge",
+     "e": "Extra projectiles during sustained fire",
+     "c": false
+    },
+    "sw": "Relentless Form when your team is getting picks; pros take it 89%."
+   },
+   {
+    "id": "orisa",
+    "n": "Orisa",
+    "sub": "Bruiser",
+    "m": "?",
+    "mn": {
+     "p": "Mobile Fortification",
+     "e": "No slow or heat during Fortify",
+     "c": true
+    },
+    "mj": {
+     "p": "Heavy Javelin",
+     "e": "More Javelin knockback and wall damage",
+     "c": false
+    },
+    "sw": "Defense Protocol when your supports are struggling; it adds a panic heal."
+   }
+  ],
+  "D": [
+   {
+    "id": "dva",
+    "n": "D.Va",
+    "sub": "Initiator",
+    "m": "",
+    "mn": {
+     "p": "Extended Boosters",
+     "e": "Boosters hits add damage and flight time",
+     "c": false
+    },
+    "mj": {
+     "p": "Shield System",
+     "e": "Health becomes shields; Matrix refills them",
+     "c": true
+    },
+    "sw": "Precision Fusion for kill pressure (pros favor it 58%)."
+   },
+   {
+    "id": "wrecking-ball",
+    "n": "Wrecking Ball",
+    "sub": "Initiator",
+    "m": "?",
+    "mn": {
+     "p": "Pack Rat",
+     "e": "Health packs heal 100 more",
+     "c": true
+    },
+    "mj": {
+     "p": "Steamroller",
+     "e": "Roll impact deals bonus damage to tanks",
+     "c": true
+    },
+    "sw": "Multi-Ball for area denial; Hang Time into squishy, immobile backlines."
+   },
+   {
+    "id": "hazard",
+    "n": "Hazard",
+    "sub": "Initiator",
+    "m": "?",
+    "mn": {
+     "p": "Anarchic Zeal",
+     "e": "Spike Guard spikes gain lifesteal",
+     "c": false
+    },
+    "mj": {
+     "p": "Deep Leap",
+     "e": "Longer Violent Leap",
+     "c": false
+    },
+    "sw": "Explosive Impalements only in a coordinated dive."
+   },
+   {
+    "id": "roadhog",
+    "n": "Roadhog",
+    "sub": "Bruiser",
+    "m": "",
+    "mn": {
+     "p": "Here, Piggy Piggy",
+     "e": "Much shorter Hook cooldown during Whole Hog",
+     "c": true
+    },
+    "mj": {
+     "p": "Hogdrogen Exposure",
+     "e": "Breather also heals nearby allies",
+     "c": false
+    },
+    "sw": "Scrap Hook for steady combo ammo; Toxic Exhaust only with coordinated follow-up."
+   },
+   {
+    "id": "zarya",
+    "n": "Zarya",
+    "sub": "Bruiser",
+    "m": "",
+    "mn": {
+     "p": "Spotter",
+     "e": "Bubbled ally gets regen and speed",
+     "c": true
+    },
+    "mj": {
+     "p": "Extra Oomph",
+     "e": "Damage during bubble builds extra energy",
+     "c": false
+    },
+    "sw": "Jump-Ups on high-ground maps; pros favor it 72%."
+   },
+   {
+    "id": "mauga",
+    "n": "Mauga",
+    "sub": "Bruiser",
+    "m": "",
+    "mn": {
+     "p": "Pyromaniac",
+     "e": "Igniting enemies gives overhealth",
+     "c": false
+    },
+    "mj": {
+     "p": "Firewalker",
+     "e": "Overrun sets enemies on fire",
+     "c": false
+    },
+    "sw": "Kinetic Bandolier into poke or dive; Combat Fuel into anti-heal."
+   }
+  ]
+ },
+ "damage": {
+  "S": [],
+  "A": [
+   {
+    "id": "genji",
+    "n": "Genji",
+    "sub": "Flanker",
+    "m": "?",
+    "mn": {
+     "p": "Dragon's Thirst",
+     "e": "Dragonblade gives 30% lifesteal",
+     "c": false
+    },
+    "mj": {
+     "p": "Blade Twisting",
+     "e": "Swift Strike +25 damage on enemies below half health",
+     "c": true
+    },
+    "sw": "Meditation (50 HP/s while Deflecting) into beam heroes."
+   },
+   {
+    "id": "torbjorn",
+    "n": "Torbjörn",
+    "sub": "Specialist",
+    "m": "",
+    "mn": {
+     "p": "Pre-Heated",
+     "e": "Molten Core also turns on Overload",
+     "c": true
+    },
+    "mj": {
+     "p": "Anchor Bolts",
+     "e": "Turret throws 25% farther and sticks to walls",
+     "c": false
+    },
+    "sw": "Hammer Time: Grandmaster votes lean that way."
+   },
+   {
+    "id": "vendetta",
+    "n": "Vendetta",
+    "sub": "Flanker",
+    "m": "u",
+    "mn": {
+     "p": "Raging Storm",
+     "e": "Whirlwind Dash spins 3 extra hits",
+     "c": true
+    },
+    "mj": {
+     "p": "Siphoning Strike",
+     "e": "Overhead strikes give 40% lifesteal",
+     "c": false
+    },
+    "sw": "Extra Edge is a coin flip with Raging Storm."
+   },
+   {
+    "id": "pharah",
+    "n": "Pharah",
+    "sub": "Recon",
+    "m": "u",
+    "mn": {
+     "p": "Helix Shields",
+     "e": "125 health becomes shields; direct hits restart regen",
+     "c": true
+    },
+    "mj": {
+     "p": "Rocket Salvo",
+     "e": "Next shot after a movement ability adds 2 mini-rockets",
+     "c": false
+    },
+    "sw": "Concussive Force (blast deals up to 30) with a healer on you. Fuel Stores on vertical maps."
+   },
+   {
+    "id": "shion",
+    "n": "Shion",
+    "sub": "Flanker",
+    "m": "d",
+    "mn": {
+     "p": "X Machina",
+     "e": "Execution +20% damage on enemies below half health",
+     "c": false
+    },
+    "mj": {
+     "p": "Faces of Death",
+     "e": "Gain the Recon, Specialist and Sharpshooter passives",
+     "c": false
+    },
+    "sw": "Refuel when flanking alone."
+   }
+  ],
+  "B": [
+   {
+    "id": "tracer",
+    "n": "Tracer",
+    "sub": "Flanker",
+    "m": "d",
+    "mn": {
+     "p": "Kinetic Reload",
+     "e": "Melee hits reload 12 ammo",
+     "c": true
+    },
+    "mj": {
+     "p": "Quantum Entanglement",
+     "e": "Recall grants 50 overhealth and 20 ammo",
+     "c": false
+    },
+    "sw": "Blink Packs if you fight near health packs a lot."
+   },
+   {
+    "id": "venture",
+    "n": "Venture",
+    "sub": "Flanker",
+    "m": "",
+    "mn": {
+     "p": "Excavation Exhilaration",
+     "e": "Cooldowns refresh 300% faster during ult",
+     "c": false
+    },
+    "mj": {
+     "p": "SMART Extender",
+     "e": "Press E: +100% projectile range for 4s",
+     "c": false
+    },
+    "sw": "Covered In Dirt for close-range flanking."
+   },
+   {
+    "id": "reaper",
+    "n": "Reaper",
+    "sub": "Flanker",
+    "m": "",
+    "mn": {
+     "p": "Lingering Wraith",
+     "e": "+20% move speed for 2s after Wraith",
+     "c": true
+    },
+    "mj": {
+     "p": "Shadow Blink",
+     "e": "Faster Shadow Step, 25% shorter range",
+     "c": false
+    },
+    "sw": "Soul Reaving for sustain in objective brawls."
+   },
+   {
+    "id": "ashe",
+    "n": "Ashe",
+    "sub": "Sharpshooter",
+    "m": "",
+    "mn": {
+     "p": "Remote Detonator",
+     "e": "Press E again to set off Dynamite early",
+     "c": false
+    },
+    "mj": {
+     "p": "Viper's Sting",
+     "e": "2 scoped hits in a row deal +25 damage",
+     "c": false
+    },
+    "sw": "Double-Barreled against dive."
+   },
+   {
+    "id": "widowmaker",
+    "n": "Widowmaker",
+    "sub": "Sharpshooter",
+    "m": "",
+    "mn": {
+     "p": "Scoped Efficiency",
+     "e": "Scoped shots cost 3 ammo instead of 5",
+     "c": false
+    },
+    "mj": {
+     "p": "Widow's Bite",
+     "e": "Scoped charge to 125%, pierces at full",
+     "c": false
+    },
+    "sw": "Seeker Mine when Tracer, Genji or Winston hunt you."
+   },
+   {
+    "id": "hudson",
+    "n": "Hudson",
+    "sub": "Specialist",
+    "m": "",
+    "mn": {
+     "p": "Storm Protection",
+     "e": "Weatherproof lasts 1s longer",
+     "c": false
+    },
+    "mj": {
+     "p": "Static Recharge",
+     "e": "100 health becomes shields; Roughhouse hits regen 75",
+     "c": true
+    },
+    "sw": "Knockout (eliminations reset Roughhouse) when your team is getting kills."
+   },
+   {
+    "id": "symmetra",
+    "n": "Symmetra",
+    "sub": "Specialist",
+    "m": "",
+    "mn": {
+     "p": "Perfect Alignment",
+     "e": "Primary fire range +20%",
+     "c": false
+    },
+    "mj": {
+     "p": "Shield Battery",
+     "e": "Regenerate 20 shields/s near your Teleporter",
+     "c": true
+    },
+    "sw": "Hovering Barrier for team pushes."
+   },
+   {
+    "id": "junkrat",
+    "n": "Junkrat",
+    "sub": "Specialist",
+    "m": "",
+    "mn": {
+     "p": "Nitro Boost",
+     "e": "Optional RIP-Tire speed boost; boosted tire does half damage",
+     "c": true
+    },
+    "mj": {
+     "p": "Frag Cannon",
+     "e": "Projectile speed +25%",
+     "c": false
+    },
+    "sw": "Bomb Voyage for aggressive mine-jump play."
+   },
+   {
+    "id": "mei",
+    "n": "Mei",
+    "sub": "Specialist",
+    "m": "",
+    "mn": {
+     "p": "Glacial Propulsion",
+     "e": "Double jump launches you on an ice pillar",
+     "c": true
+    },
+    "mj": {
+     "p": "Deep Freeze",
+     "e": "Sustained primary fire freezes",
+     "c": false
+    },
+    "sw": "Skating Rink: the pro pick (86%)."
+   },
+   {
+    "id": "sierra",
+    "n": "Sierra",
+    "sub": "Recon",
+    "m": "",
+    "mn": {
+     "p": "Tight Grip",
+     "e": "Rifle spread tightens faster, widens slower",
+     "c": false
+    },
+    "mj": {
+     "p": "Locked In",
+     "e": "+20% attack speed for 2s after Tracking Shot",
+     "c": false
+    },
+    "sw": "Full Flight on vertical maps or against dive."
+   }
+  ],
+  "C": [
+   {
+    "id": "anran",
+    "n": "Anran",
+    "sub": "Flanker",
+    "m": "u",
+    "mn": {
+     "p": "Smoulder",
+     "e": "Ignited enemies burn 1.5s longer",
+     "c": true
+    },
+    "mj": {
+     "p": "Hungering Blaze",
+     "e": "Dancing Blaze follow-up strikes heal 25 more",
+     "c": true
+    },
+    "sw": "Short Fuse at high rank for Inferno Rush uptime; Heat Shield for ult dives."
+   },
+   {
+    "id": "hanzo",
+    "n": "Hanzo",
+    "sub": "Sharpshooter",
+    "m": "",
+    "mn": {
+     "p": "Sonic Disruption",
+     "e": "Sonic Arrow hacks nearby health packs for 30s",
+     "c": true
+    },
+    "mj": {
+     "p": "Frost Arrow",
+     "e": "Explosive frost arrow slows enemies 35% for 2s",
+     "c": false
+    },
+    "sw": "Dragon Fury for faster follow-up shots in duels; Scatter Arrows into grouped tanks."
+   },
+   {
+    "id": "echo",
+    "n": "Echo",
+    "sub": "Recon",
+    "m": "d",
+    "mn": {
+     "p": "Partial Scan",
+     "e": "Duplicate starts with 30% ultimate charge",
+     "c": false
+    },
+    "mj": {
+     "p": "Focused Rush",
+     "e": "Focusing Beam +8m range, +20% move speed",
+     "c": false
+    },
+    "sw": "Full Salvo (2 extra Sticky Bombs) for burst on squishies."
+   },
+   {
+    "id": "soldier-76",
+    "n": "Soldier: 76",
+    "sub": "Specialist",
+    "m": "?",
+    "mn": {
+     "p": "Helix Propulsion",
+     "e": "Helix Rockets fly 50% faster",
+     "c": false
+    },
+    "mj": {
+     "p": "Stim Pack",
+     "e": "Replaces Biotic Field: 30 HP/s, +20% attack speed for 5s",
+     "c": false
+    },
+    "sw": "Full Stride on long rotations or flank routes. Stim Pack gives up Biotic Field's team healing."
+   }
+  ],
+  "D": [
+   {
+    "id": "freja",
+    "n": "Freja",
+    "sub": "Recon",
+    "m": "",
+    "mn": {
+     "p": "Relentless Barrage",
+     "e": "Take Aim direct hits refund 5 bolt ammo",
+     "c": false
+    },
+    "mj": {
+     "p": "Aerial Recovery",
+     "e": "Heal 30 HP/s after Updraft until landing",
+     "c": true
+    },
+    "sw": "Rising Winds (second Updraft) on vertical maps or against heavy dive."
+   },
+   {
+    "id": "emre",
+    "n": "Emre",
+    "sub": "Specialist",
+    "m": "",
+    "mn": {
+     "p": "Enhanced Agility",
+     "e": "Siphon Blaster speed bonus +15% while not firing",
+     "c": false
+    },
+    "mj": {
+     "p": "Heat Sink",
+     "e": "Direct hits refund 60% heat, extend Siphon Blaster",
+     "c": false
+    },
+    "sw": "Suppressive Security against flankers; Cyber Adhesion into squishy-heavy comps."
+   },
+   {
+    "id": "bastion",
+    "n": "Bastion",
+    "sub": "Specialist",
+    "m": "",
+    "mn": {
+     "p": "Configuration Reload",
+     "e": "Changing configuration cuts A-36 cooldown by 4s",
+     "c": false
+    },
+    "mj": {
+     "p": "Self-Repair",
+     "e": "Press E to rapidly heal yourself",
+     "c": false
+    },
+    "sw": "Smart Bomb for grenade-jump mobility; Lindholm Explosives into grouped brawl comps."
+   },
+   {
+    "id": "cassidy",
+    "n": "Cassidy",
+    "sub": "Sharpshooter",
+    "m": "",
+    "mn": {
+     "p": "Bang Bang",
+     "e": "Second, longer Flashbang; both deal 40% less",
+     "c": true
+    },
+    "mj": {
+     "p": "Silver Bullet",
+     "e": "Piercing bleed shot; Combat Roll and Deadeye reset it",
+     "c": false
+    },
+    "sw": "Giddy Up to reposition against poke; Bang Bang against dive."
+   },
+   {
+    "id": "sojourn",
+    "n": "Sojourn",
+    "sub": "Sharpshooter",
+    "m": "",
+    "mn": {
+     "p": "Overcharged",
+     "e": "Railgun max energy +50 during Overclock",
+     "c": false
+    },
+    "mj": {
+     "p": "Dual Thrusters",
+     "e": "Extra sideways Power Slide charge; +2s cooldown",
+     "c": false
+    },
+    "sw": "Deceleration Field against dive; Friction Generators if you rarely slide."
+   }
+  ]
+ },
+ "support": {
+  "S": [
+   {
+    "id": "zenyatta",
+    "n": "Zenyatta",
+    "sub": "Tactician",
+    "m": "",
+    "mn": {
+     "p": "Ascendance",
+     "e": "Hold jump to hover for up to 3s",
+     "c": false
+    },
+    "mj": {
+     "p": "Dual Harmony",
+     "e": "A second Harmony Orb, both heal at 70%",
+     "c": true
+    },
+    "sw": "Focused Destruction when you're playing for picks."
+   },
+   {
+    "id": "brigitte",
+    "n": "Brigitte",
+    "sub": "Survivor",
+    "m": "",
+    "mn": {
+     "p": "Combat Medic",
+     "e": "Melee hits cut Repair Pack cooldown by 0.75s",
+     "c": true
+    },
+    "mj": {
+     "p": "Inspiring Strike",
+     "e": "Shield Bash: speed boost and instant Inspire heal",
+     "c": false
+    },
+    "sw": "Morale Boost (Inspire +3s from Whip Shot): the community pick."
+   }
+  ],
+  "A": [
+   {
+    "id": "juno",
+    "n": "Juno",
+    "sub": "Survivor",
+    "m": "",
+    "mn": {
+     "p": "Locked On",
+     "e": "Torpedo cooldown -1s per enemy hit",
+     "c": false
+    },
+    "mj": {
+     "p": "Lift Off",
+     "e": "Martian Overboots can triple jump",
+     "c": false
+    },
+    "sw": "Familiar Vitals for faster reactive healing."
+   },
+   {
+    "id": "mizuki",
+    "n": "Mizuki",
+    "sub": "Survivor",
+    "m": "u",
+    "mn": {
+     "p": "Wellspring",
+     "e": "Remedy Aura builds 25% faster",
+     "c": false
+    },
+    "mj": {
+     "p": "Resonant Return",
+     "e": "Healing Kasa bounces once more, heals more per bounce",
+     "c": true
+    },
+    "sw": "Exposed Soul (your damage +30% on a chained enemy) for duels. Quickstep major in fights that keep moving."
+   }
+  ],
+  "B": [
+   {
+    "id": "lucio",
+    "n": "Lúcio",
+    "sub": "Tactician",
+    "m": "",
+    "mn": {
+     "p": "Beat Drop",
+     "e": "Amp It Up runs 4s after Sound Barrier",
+     "c": true
+    },
+    "mj": {
+     "p": "Noise Violation",
+     "e": "Crossfade range +150% while amped",
+     "c": false
+    },
+    "sw": "Soundwave Rider for wall-ride boop play."
+   },
+   {
+    "id": "sombra",
+    "n": "Sombra",
+    "sub": "Tactician",
+    "m": "",
+    "mn": {
+     "p": "Life Hack",
+     "e": "EMP applies Hotfix to nearby allies",
+     "c": false
+    },
+    "mj": {
+     "p": "Cybersecurity",
+     "e": "Cyberspace healing doubled on allies below half",
+     "c": true
+    },
+    "sw": "Data Packet when a health pack sits near the objective."
+   },
+   {
+    "id": "illari",
+    "n": "Illari",
+    "sub": "Survivor",
+    "m": "?",
+    "mn": {
+     "p": "Summer Solstice",
+     "e": "During ult: +20% flight and attack speed, +3s flight",
+     "c": false
+    },
+    "mj": {
+     "p": "Sunburn",
+     "e": "Outburst burns enemies for 50 over 3s",
+     "c": false
+    },
+    "sw": "Fewest sources of any hero here; treat as a starting point."
+   },
+   {
+    "id": "wuyang",
+    "n": "Wuyang",
+    "sub": "Survivor",
+    "m": "?",
+    "mn": {
+     "p": "Overflow",
+     "e": "Rushing Torrent refunds 10 ammo and 50% healing resource",
+     "c": true
+    },
+    "mj": {
+     "p": "Falling Rain",
+     "e": "Control 3 weaker water orbs at once",
+     "c": false
+    },
+    "sw": "Balance (orb damage boosts passive healing) if your orbs land often."
+   },
+   {
+    "id": "moira",
+    "n": "Moira",
+    "sub": "Medic",
+    "m": "",
+    "mn": {
+     "p": "Ethical Nourishment",
+     "e": "Biotic Orb's first 30 healing is instant",
+     "c": false
+    },
+    "mj": {
+     "p": "Phantom Step",
+     "e": "Fade lasts 0.5s longer, 50% higher jump",
+     "c": false
+    },
+    "sw": "Destruction's Divide when Coalescence decides the fight."
+   }
+  ],
+  "C": [
+   {
+    "id": "lifeweaver",
+    "n": "Lifeweaver",
+    "sub": "Medic",
+    "m": "",
+    "mn": {
+     "p": "Dashing Escape",
+     "e": "Longer Rejuvenating Dash",
+     "c": true
+    },
+    "mj": {
+     "p": "Superbloom",
+     "e": "Thorns detonate for burst damage",
+     "c": false
+    },
+    "sw": "Petal Protection if nobody dives you (pros 90%); Sow the Seed with brawlers."
+   },
+   {
+    "id": "mercy",
+    "n": "Mercy",
+    "sub": "Medic",
+    "m": "",
+    "mn": {
+     "p": "Winged Reach",
+     "e": "Longer Guardian Angel range",
+     "c": true
+    },
+    "mj": {
+     "p": "Chain Boost",
+     "e": "Damage boost also links a second ally",
+     "c": false
+    },
+    "sw": "Angelic Resurrection when you'll rez safely; Double Dose if randoms spread out."
+   },
+   {
+    "id": "doctrine",
+    "n": "Doctrine",
+    "sub": "Survivor",
+    "m": "",
+    "mn": {
+     "p": "Saving Grace",
+     "e": "Drones heal on application",
+     "c": false
+    },
+    "mj": {
+     "p": "Transfusion",
+     "e": "Damage dealt lowers Infuse cooldown",
+     "c": false
+    },
+    "sw": "Sanguine Siphon when dueling divers."
+   }
+  ],
+  "D": [
+   {
+    "id": "jetpack-cat",
+    "n": "Jetpack Cat",
+    "sub": "Tactician",
+    "m": "",
+    "mn": {
+     "p": "Ulterior Motive",
+     "e": "Paw healing refills fuel",
+     "c": false
+    },
+    "mj": {
+     "p": "Claws Out",
+     "e": "Melee every 6s wounds and slows",
+     "c": false
+    },
+    "sw": "Transport Shielding if you carry allies often; Purrfect Form for team healing."
+   },
+   {
+    "id": "kiriko",
+    "n": "Kiriko",
+    "sub": "Medic",
+    "m": "d",
+    "mn": {
+     "p": "Fortune Teller",
+     "e": "Kunai hits send a heal to allies",
+     "c": false
+    },
+    "mj": {
+     "p": "Foxtrot",
+     "e": "Suzu gives allies a speed boost",
+     "c": false
+    },
+    "sw": "Ready Step when dueling."
+   },
+   {
+    "id": "baptiste",
+    "n": "Baptiste",
+    "sub": "Tactician",
+    "m": "d",
+    "mn": {
+     "p": "Assault Burst",
+     "e": "Regen Burst gives attack speed",
+     "c": false
+    },
+    "mj": {
+     "p": "Automated Healing",
+     "e": "Abilities fire healing turret shots",
+     "c": false
+    },
+    "sw": "Expanded Field for big Lamp saves; Rocket Boots against dive."
+   },
+   {
+    "id": "ana",
+    "n": "Ana",
+    "sub": "Tactician",
+    "m": "d",
+    "mn": {
+     "p": "Speed Serum",
+     "e": "Nano gives you and your target speed",
+     "c": false
+    },
+    "mj": {
+     "p": "Headhunter",
+     "e": "Scoped rifle shots can crit",
+     "c": false
+    },
+    "sw": "Biotic Bounce if your aim is off."
+   }
+  ]
+ },
+ "changes": {
+  "tank": "No tank changed tier. Doomfist posts A-tier numbers since the patch but most sources still have him B. Junker Queen's Carnage went from 7s to 9s on Dec 18; recheck her next week. Ramattra D to C.",
+  "damage": "Shion S to A. Vendetta and Pharah B to A. Tracer A to B. Echo B to C. Genji has S-tier numbers since the patch but only one other source agrees. Anran posts B-level numbers in three sources but stays C until the 7-day view agrees.",
+  "support": "Mizuki B to A. Kiriko B to D. Ana and Baptiste C to D. Wuyang has A-tier numbers since the patch; Illari's have slipped toward C."
+ },
+ "empty": {
+  "S": "No clear S this week. Genji is closest."
+ }
+}

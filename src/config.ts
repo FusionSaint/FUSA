@@ -16,6 +16,7 @@ export const LOCALE = {
 
 export const menu_items: { title: string; href: string }[] = [
   { title: "Home", href: "/getting-started" },
+  { title: "Overwatch", href: "/ow" },
 ];
 
 export const side_nav_menu_order: string[] = [
@@ -35,6 +36,9 @@ export const side_nav_menu_order: string[] = [
   "dune",
   "dune/factions",
   "dune/strategies",
+
+  // Overwatch (the crew desk itself is the standalone page /ow)
+  "overwatch",
 
   // Archive (no longer maintained) - always last
   "archive",

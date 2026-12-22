@@ -1,0 +1,472 @@
+---
+// Overwatch crew desk (fusionsaint.com/ow). Standalone page with its own look.
+// All hero tiers and perks live in src/data/overwatch/heroes.json; edit that file after a patch.
+// Portraits: public/ow/portraits/<hero id>.webp, from Blizzard's official heroes page (credit line in the footers).
+import heroData from "@/data/overwatch/heroes.json";
+import { SITE } from "@/config";
+
+const data = heroData;
+const portraits: Record<string, string> = {};
+for (const role of ["tank", "damage", "support"] as const) {
+  for (const tier of Object.values(heroData[role]) as { id: string; n: string }[][]) {
+    for (const h of tier) portraits[h.n] = `/ow/portraits/${h.id}.webp`;
+  }
+}
+const title = "Overwatch crew desk";
+const description = "Season 6 tier list for all 55 heroes with perk picks, plus competitive PC settings, for 5v5 Role Queue.";
+const canonical = new URL("/ow", Astro.site ?? SITE.website).href;
+const ogImage = new URL(SITE.ogImage, Astro.site ?? SITE.website).href;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{`${title} • ${SITE.title}`}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#0a1530">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={SITE.title}>
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={`${title} • ${SITE.title}`}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style is:inline>
+:root{color-scheme:dark;--bg:#0a1530;--bg2:#10224a;--panel:#14295a;--line:#2a4a8a;--ink:#ffffff;--mut:#b9c8e6;--or:#ff6b1a;--blue:#1688ff;--cyan:#2fd4ff;--gold:#ffc81e;--s:#ff6b1a;--a:#ffc81e;--b:#1fa8ff;--c:#ff4fb8;--d:#6f7f9f;--tank:#1f8fff;--damage:#ff3b4f;--support:#9be12a;--up:#2fd4ff;--dn:#ff4d5e;--role:var(--or)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--or)}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;font-weight:900;line-height:1.02;margin:0;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.slash{height:14px;background:var(--role);clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);margin:0 -40px}
+header.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0d1f47,#091634);border-bottom:2px solid var(--blue)}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(47,212,255,.16),transparent 60%),var(--bg)}
+.ri{width:30px;height:30px;flex:none;border-radius:50%;background:#0a1530;border:2px solid #fff;display:inline-flex;align-items:center;justify-content:center}
+.ri svg{width:17px;height:17px;fill:#fff}
+.ri.sm{width:22px;height:22px;border-width:1.5px}.ri.sm svg{width:12px;height:12px}
+.av{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;font:italic 900 24px/1 "Barlow Condensed",sans-serif;color:#fff;background:linear-gradient(150deg,var(--rc),#0a1530 140%);border:2px solid var(--tc,#fff);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.glance{margin-top:26px;display:grid;gap:10px}
+.gl{background:var(--bg2);padding:14px 16px;border-top:4px solid var(--rc)}
+.gl h3{display:flex;align-items:center;gap:10px;font-size:28px;color:#fff;margin-bottom:10px}
+.gr{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;margin-top:6px}
+.gr .tlm{font:italic 900 28px/1 "Barlow Condensed",sans-serif;color:var(--bg);background:var(--tc);text-align:center;padding:9px 0;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.gr .hs{display:flex;flex-wrap:wrap;gap:6px}
+.gr a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;background:var(--panel);padding:4px 10px 4px 4px;font-weight:700;font-size:14px;min-height:44px;border-left:4px solid var(--tc)}
+.gr a .av{width:34px;height:34px;font-size:16px;border-width:1.5px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.gr a:hover{background:#1c3878}
+.col{border:1px solid color-mix(in srgb,var(--rc) 45%,transparent);box-shadow:0 0 34px -10px var(--rc),0 0 0 1px rgba(255,255,255,.03)}
+.card{box-shadow:0 0 26px -12px var(--tc),0 6px 18px -10px rgba(0,0,0,.6);border-top:1px solid rgba(122,170,255,.18);border-right:1px solid rgba(122,170,255,.18);border-bottom:1px solid rgba(122,170,255,.18)}
+.gl{border:1px solid color-mix(in srgb,var(--rc) 40%,transparent);border-top-width:4px;border-top-color:var(--rc);box-shadow:0 0 30px -12px var(--rc)}
+.changes{box-shadow:0 0 30px -10px rgba(255,107,26,.6)}
+.five li,.dis div{border:1px solid rgba(122,170,255,.22);box-shadow:0 0 24px -10px rgba(22,136,255,.65)}
+.rows{box-shadow:0 0 26px -12px rgba(22,136,255,.6);border:1px solid rgba(122,170,255,.18)}
+.pick{box-shadow:0 0 16px -8px var(--tc)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.pic{background:#0a1530;padding:0}
+.gr .none{color:var(--mut);font-style:italic;font-size:14px}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand b{color:var(--or)}
+nav.tabs{display:flex;gap:4px}
+nav.tabs a{font:italic 800 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--mut);text-decoration:none;padding:12px 16px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);background:var(--bg2);min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--blue);color:#fff;box-shadow:inset 0 -4px 0 var(--cyan)}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+section.view{display:none}section.view.on{display:block}
+.band{padding-block:clamp(28px,4vw,56px)}
+.eyebrow{font:italic 800 22px/1 "Barlow Condensed",sans-serif;color:var(--or);text-transform:uppercase;margin-bottom:8px}
+.big{font-size:clamp(52px,9vw,112px)}
+.sub{color:var(--mut);font-weight:600;margin-top:10px;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--bg2);border:1px solid var(--line);padding:4px 10px;font-size:14px;font-weight:600;color:var(--mut)}
+.chip b{color:var(--ink)}
+/* hub board */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.col{background:var(--bg2);padding:0 0 14px;position:relative;overflow:hidden}
+.col h3{font-size:34px;padding:16px 18px 10px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.col .bar{height:8px;background:var(--rc)}
+.pick{display:flex;align-items:center;gap:12px;margin:8px 14px 0;background:var(--panel);padding:10px 12px;border-left:6px solid var(--tc)}
+.pick .t{font:italic 900 30px/1 "Barlow Condensed",sans-serif;color:var(--tc);width:22px;text-align:center}
+.pick .n{font-weight:800;font-size:17px}
+.pick .p{color:var(--mut);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.btns{display:grid;gap:10px;max-width:520px;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:700 17px/1.1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.02em;min-height:52px;padding:12px 20px;border-radius:3px}
+.btn.pri{background:#f26419;color:#fff;font-size:24px;min-height:74px;border:2px solid #3a1406;outline:3px solid var(--cyan);outline-offset:3px;box-shadow:0 0 22px 2px rgba(47,212,255,.55)}
+.btn.pri:hover{background:#ff7a2e}
+.btn.sec{background:#eef1f5;color:#0a1530;margin-inline:16px;box-shadow:0 2px 0 #b9c3d1}
+.btn.sec:hover{background:#fff}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btncap{color:var(--mut);font-size:14px;margin:6px 16px 0}
+.tile{display:block;text-decoration:none;color:#0a1530;background:#eef1f5;padding:22px 24px;border:2px solid #fff;border-radius:3px;box-shadow:0 3px 0 #b9c3d1,0 0 26px -8px rgba(255,255,255,.55)}
+.tile h3{font-size:40px;color:#0a1530}
+.tile p{color:#33415c;margin:8px 0 0;font-weight:500}
+.tile:hover{background:#fff}.tile.alt{background:var(--or);border-color:var(--gold);box-shadow:0 0 30px -4px rgba(255,107,26,.75)}.tile.alt h3{color:#fff}.tile.alt p{color:#fff}.tile.alt:hover{background:#ff8236}
+.note{background:#f26419;color:#fff;border:2px solid #3a1406;border-radius:3px;outline:3px solid var(--cyan);outline-offset:4px;box-shadow:0 0 26px 4px rgba(47,212,255,.5);padding:22px 26px;margin-top:28px}
+.note h3{font-size:32px;color:#fff;margin-bottom:8px}
+.note p{margin:6px 0}
+.note b{color:#fff;text-transform:uppercase;letter-spacing:.02em}
+/* heroes */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{display:inline-flex;align-items:center;font:italic 800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;border:0;color:var(--mut);background:var(--bg2);padding:12px 18px;min-height:44px;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.seg button[aria-pressed=true]{background:var(--rc,var(--or));color:var(--bg)}
+#q{font:16px Inter,sans-serif;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:10px 14px;min-height:44px;flex:1 1 200px;max-width:320px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--mut);font-size:14px;margin-top:14px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.up{color:var(--up)}.dn{color:var(--dn)}.qm{color:var(--or);font-weight:900}
+.pill{background:var(--or);color:var(--bg);font:900 11px/1 Inter,sans-serif;padding:4px 6px;border-radius:3px;letter-spacing:.02em}
+.rolehead{display:flex;align-items:center;gap:14px;margin:34px 0 14px;flex-wrap:wrap}
+.rolehead h2{font-size:clamp(44px,7vw,76px)}
+.rolehead .cnt{color:var(--mut);font-weight:600;padding-bottom:8px}
+.tier{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;margin-bottom:14px}
+.tl{background:var(--tc);box-shadow:0 0 24px color-mix(in srgb,var(--tc) 45%,transparent);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);display:flex;align-items:center;justify-content:center;font:italic 900 52px/1 "Barlow Condensed",sans-serif;color:var(--bg)}
+.cards{display:grid;gap:12px}
+.card{background:linear-gradient(180deg,#17306a,var(--panel));border-left:6px solid var(--tc);padding:14px 18px 16px;scroll-margin-top:80px}
+.card:target{outline:3px solid var(--cyan)}
+.ch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.ch .n{font-size:24px;font-weight:800}
+.ch .sr{margin-left:auto;color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.pk .lab{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.pk .pn{font-weight:800;font-size:18px;margin-top:2px}
+.pk .pe{color:var(--mut);font-size:15px}
+.sw{margin-top:12px;font-size:15px}
+.sw b{color:var(--or)}
+.empty{background:var(--bg2);color:var(--mut);font-style:italic;font-weight:600;padding:18px 20px}
+.changes{background:var(--bg2);border:2px solid var(--or);padding:16px 20px;margin:6px 0 8px}
+.changes h3{color:var(--or);font-size:24px;margin-bottom:4px}
+.changes p{margin:0}
+.fine{color:var(--mut);font-size:14px;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.fine p{margin:6px 0}.fine b{color:var(--ink)}
+#none{display:none;color:var(--mut);margin-top:20px}
+/* settings */
+.five{counter-reset:f;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:24px;padding:0;list-style:none}
+.five li{background:var(--panel);padding:16px 18px;border-top:6px solid var(--or);counter-increment:f}
+.five li::before{content:counter(f);font:italic 900 44px/1 "Barlow Condensed",sans-serif;color:var(--or);display:block}
+.five b{display:block;font-size:17px;margin:4px 0}
+.five span{color:var(--mut);font-size:15px}
+.jump{display:flex;gap:6px;overflow-x:auto;margin-top:26px;padding-bottom:4px}
+.jump a{flex:none;background:var(--bg2);color:var(--ink);text-decoration:none;padding:10px 14px;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center}
+.sec{margin-top:40px}
+.sec h2{font-size:clamp(36px,5vw,52px);border-bottom:3px solid var(--or);padding-bottom:6px;margin-bottom:14px}
+.sec h3{font-size:26px;margin:22px 0 8px;color:var(--or)}
+.sec p{max-width:72ch}
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;background:var(--bg2);padding:12px 16px}
+.row .k{font-weight:700}
+.row .v{color:var(--mut)}
+.row .v b{color:var(--ink)}
+.tag{font-size:11px;font-weight:800;padding:2px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;margin-left:6px;vertical-align:1px}
+.tag.c{background:var(--support);color:var(--bg)}.tag.g{background:var(--b);color:var(--bg)}.tag.i{background:var(--line);color:var(--ink)}
+.dis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.dis div{background:var(--panel);padding:16px 18px}
+.dis b{display:block;font-size:17px}
+.dis p{color:var(--mut);margin:6px 0 0;font-size:15px}
+.dis em{color:var(--ink);font-style:normal;font-weight:700}
+.src{columns:2 320px;font-size:14px;padding-left:18px;color:var(--mut)}
+.src li{margin-bottom:6px;break-inside:avoid}
+footer{margin-top:48px;padding:22px 0 40px;color:var(--mut);font-size:13px}
+@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:minmax(0,1fr)}.perks{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px}.tier{grid-template-columns:44px minmax(0,1fr);gap:10px}.tl{font-size:36px}nav.tabs a{padding:12px 12px;font-size:17px}.brand{font-size:20px}}
+@media(prefers-reduced-motion:no-preference){.tile,.seg button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand cond" href="/getting-started">FusionSaint <b>Overwatch</b></a>
+<nav class="tabs" aria-label="Pages">
+<a href="#hub" data-v="hub">Hub</a><a href="#heroes" data-v="heroes">Heroes</a><a href="#settings" data-v="settings">Settings</a>
+</nav>
+</div></header>
+
+<main>
+<!-- HUB -->
+<section class="view" id="v-hub">
+<div class="slash" style="--role:var(--or);margin-top:22px"></div>
+<div class="wrap band">
+<div class="eyebrow">Season 6 · Chasing Shadows</div>
+<h1 class="big">Crew desk</h1>
+<p class="sub">Tiers, perk picks and settings for 5v5 Role Queue on PC, mouse and keyboard. Most nights we queue 3 or 4 with randoms, so the picks lean toward heroes and perks that work without a coordinated team.</p>
+<div class="meta"><span class="chip">Tiers <b>post Dec 18 patch</b></span><span class="chip">Perks <b>read Dec 21</b></span><span class="chip">Settings <b>checked Dec 18</b></span><span class="chip">Heroes <b>all 55</b></span><span class="chip">Mode <b>5v5 only</b></span></div>
+<div class="board" id="board"></div>
+</div>
+<div class="wrap">
+<div class="tiles">
+<a class="tile" href="#heroes"><h3>Heroes</h3><p>All 55 heroes from S to D by role, with the minor and major perk to take and when to swap.</p></a>
+<a class="tile" href="#settings"><h3>Settings</h3><p>Audio, video and controls for a competitive PC setup, with the five changes that matter most.</p></a>
+</div>
+<div class="note" id="hubchanges"><h3>Since the Dec 18 sheet</h3></div>
+<footer>Fan-made crew site, free and non-commercial. Not affiliated with or endorsed by Blizzard Entertainment. Hero portraits ©Blizzard Entertainment, Inc. All rights reserved. Overwatch is a trademark or registered trademark of Blizzard Entertainment, Inc., in the U.S. and/or other countries. Data is a snapshot of a live game and goes stale with each patch.</footer>
+</div>
+</section>
+
+<!-- HEROES -->
+<section class="view" id="v-heroes">
+<div class="slash" id="hslash" style="margin-top:22px"></div>
+<div class="wrap band">
+<div class="eyebrow">Season 6 · 5v5 Role Queue</div>
+<h1 class="big">Heroes and perks</h1>
+<p class="sub">The whole tier list at a glance, then every hero's perk picks. Tap a hero to jump to its card. Tiers rechecked after the Dec 18 patch.</p>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="Role">
+<button type="button" id="r-all" data-r="all" aria-pressed="true">All</button>
+<button type="button" id="r-tank" data-r="tank" aria-pressed="false" style="--rc:var(--tank)"><span class="ri sm" data-ri="tank"></span>&nbsp;Tank</button>
+<button type="button" id="r-damage" data-r="damage" aria-pressed="false" style="--rc:var(--damage)"><span class="ri sm" data-ri="damage"></span>&nbsp;Damage</button>
+<button type="button" id="r-support" data-r="support" aria-pressed="false" style="--rc:var(--support)"><span class="ri sm" data-ri="support"></span>&nbsp;Support</button>
+</div>
+<input id="q" type="search" placeholder="Find a hero or perk" aria-label="Find a hero or perk" autocomplete="off">
+</div>
+<div class="legend"><span><span class="up">▲</span> up since the Dec 18 sheet</span><span><span class="dn">▼</span> down</span><span><span class="qm">?</span> tier split in the data</span><span><span class="pill">CLOSE</span> close call with the runner-up perk</span></div>
+<div class="glance" id="glance"></div>
+<div id="roles"></div>
+<p id="none">No hero or perk matches that search.</p>
+<div class="fine">
+<p><b>Tiers:</b> S to B checked Dec 21, C and D rechecked Dec 22. A hero moved only when post-patch data from Americas and Europe (Dec 18 to 20) and two of four other sources agreed. Sources: Overwatch Stats (post-patch, 7-day, Gold), Counterwatch, WinCon, Blizzard patch notes.</p>
+<p><b>Perks:</b> 3 to 6 sources per hero: owperks community votes, OWCS pro pick shares (OWTICS), Overlab, didithrow, Mobalytics, Dexerto and hero guides. No site publishes perk win rates, so these are consensus picks, not proven best. Read Dec 21, 2026; crew edits Dec 22. C and D perks read Dec 22, mostly from two sources (owperks votes and OWTICS pro shares), so treat them as thinner.</p>
+
+</div>
+<footer>Fan-made crew site, free and non-commercial. Not affiliated with or endorsed by Blizzard Entertainment. Hero portraits ©Blizzard Entertainment, Inc. All rights reserved. Overwatch is a trademark or registered trademark of Blizzard Entertainment, Inc., in the U.S. and/or other countries.</footer>
+</div>
+</section>
+
+<!-- SETTINGS -->
+<section class="view" id="v-settings">
+<div class="slash" style="--role:var(--b);margin-top:22px"></div>
+<div class="wrap band">
+<div class="eyebrow">PC · mouse and keyboard</div>
+<h1 class="big">Settings</h1>
+<p class="sub">Checked Dec 18, 2026 against Season 6 (latest patch then Dec 11). No 2026 patch reworked the settings menus.</p>
+<div class="legend"><span><span class="tag c">Confirmed</span> Blizzard, NVIDIA or the headset maker</span><span><span class="tag g">Guide</span> pro config sites and settings guides</span><span><span class="tag i">Inference</span> our read</span></div>
+<ol class="five">
+<li><b>One spatializer only</b><span>Dolby Atmos for Headphones On in game. Windows Spatial Sound and headset surround Off.</span></li>
+<li><b>Mix</b><span>Audio Mix Headphones, never Night Mode. Music 0, In-game Voice 100, effects high, voice chat below effects.</span></li>
+<li><b>Latency</b><span>NVIDIA Reflex On + Boost. V-Sync and Triple Buffering Off.</span></li>
+<li><b>Sightlines</b><span>Refraction, Local Fog and Effects Detail Low. Camera Shake reduced.</span></li>
+<li><b>Target pop</b><span>A saturated Enemy UI color. High Precision Mouse Input On.</span></li>
+</ol>
+<div class="jump scroll"><a href="#s-audio">Audio</a><a href="#s-headsets">Headsets</a><a href="#s-video">Video</a><a href="#s-gfx">Graphics</a><a href="#s-controls">Controls and HUD</a><a href="#s-dis">Disagreements</a><a href="#s-src">Sources</a></div>
+
+<div class="sec" id="s-audio"><h2>Audio</h2>
+<p>The mix scales each enemy's loudness by threat: one aiming at you is louder than one who isn't, and loudness follows walking path, not straight-line distance. A muffled sound means far by path. <span class="tag c">Confirmed</span></p>
+<div class="rows">
+<div class="row"><div class="k">Dolby Atmos for Headphones</div><div class="v"><b>On.</b> Built to run over ordinary stereo headphones; adds height and direction. <span class="tag c">Confirmed</span></div></div>
+<div class="row"><div class="k">Windows Spatial Sound, headset 7.1, DTS</div><div class="v"><b>Off</b> while Atmos is on. Two 3D processors stacked blur direction. <span class="tag g">Guide</span></div></div>
+<div class="row"><div class="k">Audio Mix</div><div class="v"><b>Headphones</b> on a gaming headset; <b>Studio Reference</b> on open-back headphones with an amp. Never Night Mode: it flattens the loudness gaps that tell you who is close. <span class="tag g">Guide</span><span class="tag i">Inference</span></div></div>
+<div class="row"><div class="k">Music</div><div class="v"><b>0.</b> Removes masking. <span class="tag g">Guide</span></div></div>
+<div class="row"><div class="k">Sound Effects</div><div class="v"><b>60 to 100</b>, Master for comfort. Guides split 60 vs 100.</div></div>
+<div class="row"><div class="k">In-game Voice</div><div class="v"><b>100.</b> Enemy ult lines are free callouts. <span class="tag g">Guide</span></div></div>
+<div class="row"><div class="k">Elimination sounds</div><div class="v"><b>On</b> for enemy and teammate. Default since the May 12, 2026 patch. <span class="tag c">Confirmed</span></div></div>
+<div class="row"><div class="k">Voice chat volume</div><div class="v"><b>Below effects.</b> Comms shouldn't bury footsteps. <span class="tag i">Inference</span></div></div>
+<div class="row"><div class="k">EQ (optional)</div><div class="v">Small low-end cut if rumble masks footsteps; skip a broad treble boost. <span class="tag g">Guide</span></div></div>
+</div>
+<p>Some players place footsteps better in plain stereo with Atmos off. Test it: custom game, one crewmate walks circles and stairs around you, five minutes per mode, keep the winner.</p>
+</div>
+
+<div class="sec" id="s-headsets"><h2>Headsets</h2>
+<p>In-game Atmos does the 3D work, so every headset-side spatial or surround feature stays off. SteelSeries warns that two spatial effects at once give wrong spatialization. <span class="tag c">Confirmed</span></p>
+<h3>Arctis Nova Pro</h3>
+<div class="rows">
+<div class="row"><div class="k">Sonar Spatial Audio, DTS</div><div class="v"><b>Off</b> while Atmos is on in game. <span class="tag c">Confirmed</span></div></div>
+<div class="row"><div class="k">Sonar Game EQ</div><div class="v">Small cut below about 100 Hz, gentle lift around 1 to 4 kHz, no treble spike. Sonar has no Overwatch preset, so build a custom curve. <span class="tag g">Guide</span></div></div>
+<div class="row"><div class="k">Routing</div><div class="v">Overwatch on Game, voice app on Chat, ChatMix so chat sits under game. <span class="tag i">Inference</span></div></div>
+<div class="row"><div class="k">Sidetone and ANC</div><div class="v">Sidetone low; ANC to taste. <span class="tag i">Inference</span></div></div>
+<div class="row"><div class="k">Alternative to test</div><div class="v">Atmos Off in game with Sonar Spatial On. One or the other, never both. <span class="tag i">Inference</span></div></div>
+</div>
+<h3>Audeze Maxwell</h3>
+<div class="rows">
+<div class="row"><div class="k">On-board EQ</div><div class="v"><b>Competition</b>, or Footsteps (FPS) for more. Footsteps is the harsher option. <span class="tag c">Confirmed</span> presets, <span class="tag i">Inference</span> pick</div></div>
+<div class="row"><div class="k">Headset Atmos or Tempest 3D</div><div class="v"><b>Off</b> while Atmos is on in game. <span class="tag c">Confirmed</span></div></div>
+<div class="row"><div class="k">Routing</div><div class="v">Dongle shows as Game and Chat devices. Overwatch on Game, voice on Chat, balance wheel so chat sits under game. <span class="tag c">Confirmed</span></div></div>
+<div class="row"><div class="k">Audio Mix</div><div class="v">Test Studio Reference against Headphones; planar drivers may suit the flatter mix. <span class="tag i">Inference</span></div></div>
+</div>
+</div>
+
+<div class="sec" id="s-video"><h2>Video</h2>
+<div class="rows">
+<div class="row"><div class="k">Graphics API</div><div class="v"><b>DirectX 11.</b> DirectX 12 still labeled beta (ProSettings, March 2026).</div></div>
+<div class="row"><div class="k">Display Mode, Resolution</div><div class="v"><b>Fullscreen</b>, native resolution at max refresh.</div></div>
+<div class="row"><div class="k">Field of View</div><div class="v"><b>103</b> (max).</div></div>
+<div class="row"><div class="k">Render Scale</div><div class="v"><b>100%</b>, Dynamic Render Scale Off.</div></div>
+<div class="row"><div class="k">Upscaling (DLSS, FSR, XeSS)</div><div class="v"><b>Off.</b> A 4090 doesn't need it, and it can smear fast movement. <span class="tag g">Guide</span></div></div>
+<div class="row"><div class="k">V-Sync, Triple Buffering</div><div class="v"><b>Off.</b></div></div>
+<div class="row"><div class="k">NVIDIA Reflex</div><div class="v"><b>On + Boost.</b> NVIDIA measured up to 50% lower system latency in Overwatch. <span class="tag c">Confirmed</span></div></div>
+<div class="row"><div class="k">Frame cap, Reduce Buffering</div><div class="v">See Disagreements.</div></div>
+<div class="row"><div class="k">Gamma, Contrast, Brightness</div><div class="v">Default; adjust on the monitor.</div></div>
+<div class="row"><div class="k">Outside the game</div><div class="v">Turn off NVIDIA instant replay and Xbox Game Bar background recording. <span class="tag g">Guide</span></div></div>
+</div>
+</div>
+
+<div class="sec" id="s-gfx"><h2>Graphics quality</h2>
+<h3>Changes what you can see</h3>
+<div class="rows">
+<div class="row"><div class="k">Refraction Quality</div><div class="v"><b>Low.</b> Less distortion through barriers.</div></div>
+<div class="row"><div class="k">Local Fog Detail</div><div class="v"><b>Low.</b></div></div>
+<div class="row"><div class="k">Effects Detail</div><div class="v"><b>Low.</b> Less ability clutter in fights.</div></div>
+<div class="row"><div class="k">Damage FX</div><div class="v"><b>Low or Default.</b></div></div>
+<div class="row"><div class="k">Shadow Detail</div><div class="v"><b>Low, never Off.</b> Enemy shadows show around corners. <span class="tag g">Guide</span></div></div>
+<div class="row"><div class="k">Model Detail</div><div class="v"><b>Low.</b> Less prop clutter. <span class="tag g">Guide</span></div></div>
+<div class="row"><div class="k">Ambient Occlusion, reflections</div><div class="v"><b>Off.</b></div></div>
+</div>
+<h3>Free on a 4090, pick what looks good</h3>
+<div class="rows">
+<div class="row"><div class="k">Texture Quality</div><div class="v">High or Low; little FPS change.</div></div>
+<div class="row"><div class="k">Texture Filtering</div><div class="v">16x.</div></div>
+<div class="row"><div class="k">Antialias</div><div class="v">Off or SMAA Low.</div></div>
+<div class="row"><div class="k">Lighting Quality</div><div class="v">Guides split; High brightens dark corners on some maps.</div></div>
+</div>
+<p>Changing the Graphics Quality preset can reset Frame Rate and Render Scale. Recheck both after any preset change. <span class="tag g">Guide</span></p>
+</div>
+
+<div class="sec" id="s-controls"><h2>Controls and HUD</h2>
+<div class="rows">
+<div class="row"><div class="k">High Precision Mouse Input</div><div class="v"><b>On</b> (default Off). Shots use your newest mouse position. <span class="tag g">Guide</span></div></div>
+<div class="row"><div class="k">Sensitivity</div><div class="v">At the same DPI, use your CoD hip-fire number: both turn 0.0066 degrees per count at sens 1. <span class="tag c">Confirmed</span> Most pros: 800 DPI, about 3,200 to 6,400 eDPI (22 to 43 cm per 360). At 3200 DPI that is sens 1 to 2. <span class="tag g">Guide</span></div></div>
+<div class="row"><div class="k">DPI</div><div class="v">3200 is fine. eDPI or cm per 360 is what changes aim; no test shows higher DPI aims better. <span class="tag g">Guide</span><span class="tag i">Inference</span></div></div>
+<div class="row"><div class="k">Zoomed sensitivity</div><div class="v"><b>37.89</b> on Widowmaker and Ana for 1:1 at FOV 103. <span class="tag g">Guide</span></div></div>
+<div class="row"><div class="k">Ultimate</div><div class="v">Bind to a mouse side button.</div></div>
+<div class="row"><div class="k">Reticle</div><div class="v">Small dot or circle, saturated green or cyan, 100% opacity, Show Accuracy Off.</div></div>
+<div class="row"><div class="k">Enemy UI color</div><div class="v">A saturated color that stands out on every map; guides name yellow or lime.</div></div>
+<div class="row"><div class="k">Camera Shake</div><div class="v">Reduced or off.</div></div>
+<div class="row"><div class="k">Ability timer ring, waypoints</div><div class="v">Ring 20 to 30% opacity; waypoint and respawn icons about 33%.</div></div>
+<div class="row"><div class="k">Supports</div><div class="v">Friendly Outlines Always; Ally Health Visible Through Walls On.</div></div>
+<div class="row"><div class="k">Team Status Indicator</div><div class="v">Keep on unless it clutters (added Aug 11, 2026). <span class="tag i">Inference</span></div></div>
+</div>
+</div>
+
+<div class="sec" id="s-dis"><h2>Disagreements</h2>
+<div class="dis">
+<div><b>Reduce Buffering</b><p>ProSettings says On; Gamer Guides says Off unless dots show next to the FPS counter. No 2026 measurement settles it. <em>Our read:</em> with Reflex On + Boost on a 4090, try both for a session and keep the crisper one.</p></div>
+<div><b>Frame cap</b><p>Match refresh, or about 1.5x refresh. <em>Our read:</em> without G-Sync, run well above refresh; with G-Sync, cap a few frames under it.</p></div>
+<div><b>Atmos vs stereo</b><p>Preference; use the walk-around test under Audio.</p></div>
+<div><b>Textures, antialias, lighting</b><p>No gameplay effect on a 4090; preference.</p></div>
+</div>
+</div>
+
+<div class="sec" id="s-src"><h2>Sources</h2>
+<ul class="src">
+<li><a href="https://overwatch.blizzard.com/en-us/news/patch-notes">Blizzard patch notes</a> (Season 6, through Dec 11, 2026)</li>
+<li><a href="https://www.pcgamesn.com/overwatch/overwatch-devs-on-creating-a-game-you-can-play-by-sound-and-announcing-dolby-atmos-support">Blizzard GDC 2016 audio talk</a> (PCGamesN)</li>
+<li><a href="https://www.nvidia.com/en-us/geforce/news/overwatch-reflex-out-now">NVIDIA Reflex in Overwatch</a></li>
+<li><a href="https://prosettings.net/guides/overwatch-2-options">ProSettings options guide</a> (Mar 2026)</li>
+<li><a href="https://gamer-guides.com/overwatch/competitive-settings/">Gamer Guides competitive settings</a> (Oct 2026)</li>
+<li><a href="https://finalboss.io/the-best-overwatch-2-settings-for-pc-steam">Final Boss settings</a> (Jun 2026)</li>
+<li><a href="https://1v9.gg/blog/overwatch-2-best-audio-volume-settings-guide">1v9 audio guide</a> (2025)</li>
+<li><a href="https://www.pcgamingwiki.com/wiki/Overwatch_2">PCGamingWiki</a></li>
+<li><a href="https://forums.blurbusters.com/viewtopic.php?p=116903">Blur Busters Reflex thread</a> (2025)</li>
+<li><a href="https://www.xbitlabs.com/overwatch-2-settings/">XbitLabs competitive settings</a></li>
+<li><a href="https://support.steelseries.com/hc/en-us/articles/5783954287885-How-should-I-setup-Engine-DTS-to-use-Sonar-Spatial-Audio">SteelSeries support: Sonar Spatial Audio and DTS</a></li>
+<li><a href="https://steelseries.com/en-gb/blog/best-eq-settings-for-gaming">SteelSeries EQ guide</a> (Jul 2025)</li>
+<li><a href="https://support.audeze.com/hc/en-us/articles/42872627485837">Audeze support: Maxwell 2 EQ presets</a></li>
+<li><a href="https://steamdb.com/en/tools/sens-converter/call-of-duty">SteamDB sensitivity converter</a></li>
+<li><a href="https://www.esports.net/wiki/guides/overwatch-pro-settings/">esports.net pro settings survey</a> (Aug 2024)</li>
+<li><a href="https://www.pcgamer.com/hardware/gaming-mice/i-set-out-to-prove-polling-rate-affects-my-aim-and-instead-found-my-favourite-dpi-setting/">PC Gamer DPI test</a> (Sep 2026)</li>
+</ul>
+</div>
+<footer>Fan-made crew site, free and non-commercial. Not affiliated with or endorsed by Blizzard Entertainment. Hero portraits ©Blizzard Entertainment, Inc. All rights reserved. Overwatch is a trademark or registered trademark of Blizzard Entertainment, Inc., in the U.S. and/or other countries.</footer>
+</div>
+</section>
+</main>
+
+<script is:inline define:vars={{ D: data, P: portraits }}>
+{
+const ROLES = [["tank","Tank"],["damage","Damage"],["support","Support"]];
+const TC = {S:"var(--s)",A:"var(--a)",B:"var(--b)",C:"var(--c)",D:"var(--d)"};
+const TIERS = ["S","A","B","C","D"];
+const ICON = {
+  tank:'<svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>',
+  damage:'<svg viewBox="0 0 24 24"><path d="M4 9c0-3 1-5 2-6 1 1 2 3 2 6v12H4zM10 9c0-3 1-5 2-6 1 1 2 3 2 6v12h-4zM16 9c0-3 1-5 2-6 1 1 2 3 2 6v12h-4z"/></svg>',
+  support:'<svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/></svg>'};
+const ri = (r,sm) => `<span class="ri${sm?" sm":""}" title="${r}">${ICON[r]}</span>`;
+const initials = n => n.replace(/[^A-Za-z0-9À-ÿ .:]/g,"").split(/[ .:]+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const av = (n,r,t,st) => P[n] ? `<span class="av pic" style="--rc:var(--${r})${t?`;--tc:${t}`:""}${st||""}"><img src="${P[n]}" alt="" loading="lazy" width="112" height="112"></span>` : `<span class="av" style="--rc:var(--${r})${t?`;--tc:${t}`:""}${st||""}">${esc(initials(n))}</span>`;
+const slug = n => n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+document.querySelectorAll("[data-ri]").forEach(e => { e.innerHTML = ICON[e.dataset.ri]; });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const marks = m => [...m].map(x => x==="u"?'<span class="up" title="Up since Dec 18">▲</span>':x==="d"?'<span class="dn" title="Down since Dec 18">▼</span>':x==="?"?'<span class="qm" title="Tier split in the data">?</span>':"").join("");
+const perk = (lab,p) => `<div class="pk"><div class="lab">${lab}${p.c?'<span class="pill">CLOSE</span>':""}</div><div class="pn">${esc(p.p)}</div><div class="pe">${esc(p.e)}</div></div>`;
+const card = (h,r) => `<article class="card" id="h-${slug(h.n)}" data-s="${esc((h.n+" "+h.sub+" "+h.mn.p+" "+h.mj.p+" "+h.sw).toLowerCase())}"><div class="ch">${av(h.n,r)}${ri(r,true)}<span class="n">${esc(h.n)}</span>${marks(h.m)}<span class="sr">${esc(h.sub)}</span></div><div class="perks">${perk("Minor",h.mn)}${perk("Major",h.mj)}</div><div class="sw"><b>Swap:</b> ${esc(h.sw)}</div></article>`;
+
+// heroes view
+const roles = document.getElementById("roles");
+roles.innerHTML = ROLES.map(([r,label]) => {
+  const n = TIERS.reduce((a,t)=>a+D[r][t].length,0);
+  return `<div class="role" data-role="${r}" style="--rc:var(--${r})"><div class="rolehead">${ri(r)}<h2 style="color:var(--${r})">${label}</h2><span class="cnt">${n} heroes</span></div>` +
+  TIERS.map(t => `<div class="tier" style="--tc:${TC[t]}"><div class="tl">${t}</div><div class="cards">${D[r][t].length?D[r][t].map(h=>card(h,r)).join(""):`<div class="empty">${esc(D.empty[t]||"None this week.")}</div>`}</div></div>`).join("") +
+  `<div class="changes"><h3>Since the Dec 18 sheet</h3><p>${esc(D.changes[r])}</p></div></div>`;
+}).join("");
+
+let role = "all";
+const q = document.getElementById("q");
+const slash = document.getElementById("hslash");
+function apply(){
+  const s = q.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll(".role").forEach(el => {
+    const okRole = role==="all" || el.dataset.role===role;
+    let any = false;
+    el.querySelectorAll(".tier").forEach(t => {
+      let tAny = false;
+      t.querySelectorAll(".card").forEach(c => { const ok = !s || c.dataset.s.includes(s); c.hidden = !ok; if(ok){tAny=true;shown++;} });
+      const em = t.querySelector(".empty"); if(em) em.hidden = !!s;
+      t.hidden = s ? !tAny : false; if(tAny || (!s && em)) any = true;
+    });
+    el.querySelector(".changes").hidden = !!s;
+    el.hidden = !okRole || (s && !any);
+  });
+  document.querySelectorAll(".role-g").forEach(g => g.hidden = (role!=="all" && g.dataset.role!==role) || !!s);
+  document.getElementById("none").style.display = s && !shown ? "block" : "none";
+  slash.style.setProperty("--role", role==="all" ? "var(--or)" : `var(--${role})`);
+  try{ localStorage.setItem("ow-role", role); }catch(e){}
+}
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  role = b.dataset.r;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x===b?"true":"false"));
+  apply();
+}));
+q.addEventListener("input", apply);
+try{ const r = localStorage.getItem("ow-role"); if(r) document.getElementById("r-"+r)?.click(); }catch(e){}
+apply();
+
+// tier list at a glance
+document.getElementById("glance").innerHTML = ROLES.map(([r,label]) => `<div class="gl role-g" data-role="${r}" style="--rc:var(--${r})"><h3>${ri(r)}${label}</h3>` +
+  TIERS.map(t => `<div class="gr" style="--tc:${TC[t]}"><div class="tlm">${t}</div><div class="hs">${D[r][t].length ? D[r][t].map(h => `<a href="#h-${slug(h.n)}" data-jump="h-${slug(h.n)}">${av(h.n,r,TC[t])}${esc(h.n)} ${marks(h.m)}</a>`).join("") : `<span class="none">${esc(D.empty[t]||"None")}</span>`}</div></div>`).join("") + `</div>`).join("");
+document.getElementById("glance").addEventListener("click", e => { const a = e.target.closest("a[data-jump]"); if(!a) return; e.preventDefault(); if(role!=="all") document.getElementById("r-all").click(); if(q.value){ q.value=""; apply(); } document.getElementById(a.dataset.jump).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); });
+
+apply();
+
+// hub board: top three per role, best tier first
+document.getElementById("board").innerHTML = ROLES.map(([r,label]) => {
+  const list = TIERS.flatMap(t => D[r][t].map(h => [t,h])).slice(0,3);
+  return `<div class="col" style="--rc:var(--${r})"><div class="bar"></div><h3 style="color:var(--${r})">${ri(r)}${label}</h3>` +
+    list.map(([t,h]) => `<div class="pick" style="--tc:${TC[t]}"><span class="t">${t}</span>${av(h.n,r,TC[t],";width:40px;height:40px;font-size:18px")}<div><div class="n">${esc(h.n)} ${marks(h.m)}</div><div class="p">${esc(h.mn.p)} · ${esc(h.mj.p)}</div></div></div>`).join("") + `</div>`;
+}).join("");
+document.getElementById("hubchanges").insertAdjacentHTML("beforeend", ROLES.map(([r,label]) => `<p><b>${label}:</b> ${esc(D.changes[r])}</p>`).join(""));
+
+// routing
+const views = ["hub","heroes","settings"];
+function route(){
+  const h = location.hash.slice(1);
+  let v = views.includes(h) ? h : null;
+  let anchor = null;
+  if(!v && h && document.getElementById(h)){ const sec = document.getElementById(h).closest("section.view"); if(sec){ v = sec.id.slice(2); anchor = h; } }
+  v = v || "hub";
+  views.forEach(x => document.getElementById("v-"+x).classList.toggle("on", x===v));
+  document.querySelectorAll("nav.tabs a").forEach(a => a.dataset.v===v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  if(anchor) document.getElementById(anchor).scrollIntoView(); else window.scrollTo(0,0);
+}
+addEventListener("hashchange", route);
+route();
+
+
+}
+</script>
+</body>
+</html>
