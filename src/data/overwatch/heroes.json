@@ -1,9 +1,9 @@
 {
- "_about": "Overwatch Season 6 crew desk data for /ow. Edit this file after a patch: move heroes between tiers, change perks, update checked dates and the changes text. Tiers S-B checked 2026-12-21, C-D 2026-12-22, after the Dec 18 2026 patch. 5v5 Role Queue.",
+ "_about": "Overwatch Season 6 crew desk data for /ow. Edit this file after a patch: move heroes between tiers, change perks, update checked dates and the changes text. All tiers rechecked 2026-12-29 against the Dec 23 2026 patch notes; perks read 2026-12-21 and 22, no perk changes since. 5v5 Role Queue.",
  "checked": {
-  "tiers": "Dec 21-22, 2026 (after the Dec 18 patch)",
-  "perks": "Dec 21-22, 2026",
-  "settings": "Dec 18, 2026"
+  "tiers": "Dec 29, 2026 (patch notes through Dec 23)",
+  "perks": "Dec 21-22, 2026 (no perk changes in patch notes through Dec 23)",
+  "settings": "Dec 18, 2026 (no settings changes in patch notes through Dec 23)"
  },
  "tank": {
   "S": [
@@ -136,7 +136,7 @@
     "id": "ramattra",
     "n": "Ramattra",
     "sub": "Stalwart",
-    "m": "u",
+    "m": "?",
     "mn": {
      "p": "Prolonged Barrier",
      "e": "Bigger, longer Void Barrier",
@@ -150,21 +150,21 @@
     "sw": "Relentless Form when your team is getting picks; pros take it 89%."
    },
    {
-    "id": "orisa",
-    "n": "Orisa",
-    "sub": "Bruiser",
-    "m": "?",
+    "id": "wrecking-ball",
+    "n": "Wrecking Ball",
+    "sub": "Initiator",
+    "m": "u",
     "mn": {
-     "p": "Mobile Fortification",
-     "e": "No slow or heat during Fortify",
+     "p": "Pack Rat",
+     "e": "Health packs heal 100 more",
      "c": true
     },
     "mj": {
-     "p": "Heavy Javelin",
-     "e": "More Javelin knockback and wall damage",
-     "c": false
+     "p": "Steamroller",
+     "e": "Roll impact deals bonus damage to tanks",
+     "c": true
     },
-    "sw": "Defense Protocol when your supports are struggling; it adds a panic heal."
+    "sw": "Multi-Ball for area denial; Hang Time into squishy, immobile backlines."
    }
   ],
   "D": [
@@ -186,27 +186,10 @@
     "sw": "Precision Fusion for kill pressure (pros favor it 58%)."
    },
    {
-    "id": "wrecking-ball",
-    "n": "Wrecking Ball",
-    "sub": "Initiator",
-    "m": "?",
-    "mn": {
-     "p": "Pack Rat",
-     "e": "Health packs heal 100 more",
-     "c": true
-    },
-    "mj": {
-     "p": "Steamroller",
-     "e": "Roll impact deals bonus damage to tanks",
-     "c": true
-    },
-    "sw": "Multi-Ball for area denial; Hang Time into squishy, immobile backlines."
-   },
-   {
     "id": "hazard",
     "n": "Hazard",
     "sub": "Initiator",
-    "m": "?",
+    "m": "",
     "mn": {
      "p": "Anarchic Zeal",
      "e": "Spike Guard spikes gain lifesteal",
@@ -269,6 +252,23 @@
      "c": false
     },
     "sw": "Kinetic Bandolier into poke or dive; Combat Fuel into anti-heal."
+   },
+   {
+    "id": "orisa",
+    "n": "Orisa",
+    "sub": "Bruiser",
+    "m": "d",
+    "mn": {
+     "p": "Mobile Fortification",
+     "e": "No slow or heat during Fortify",
+     "c": true
+    },
+    "mj": {
+     "p": "Heavy Javelin",
+     "e": "More Javelin knockback and wall damage",
+     "c": false
+    },
+    "sw": "Defense Protocol when your supports are struggling; it adds a panic heal."
    }
   ]
  },
@@ -313,7 +313,7 @@
     "id": "vendetta",
     "n": "Vendetta",
     "sub": "Flanker",
-    "m": "u",
+    "m": "",
     "mn": {
      "p": "Raging Storm",
      "e": "Whirlwind Dash spins 3 extra hits",
@@ -330,7 +330,7 @@
     "id": "pharah",
     "n": "Pharah",
     "sub": "Recon",
-    "m": "u",
+    "m": "",
     "mn": {
      "p": "Helix Shields",
      "e": "125 health becomes shields; direct hits restart regen",
@@ -347,7 +347,7 @@
     "id": "shion",
     "n": "Shion",
     "sub": "Flanker",
-    "m": "d",
+    "m": "",
     "mn": {
      "p": "X Machina",
      "e": "Execution +20% damage on enemies below half health",
@@ -359,31 +359,12 @@
      "c": false
     },
     "sw": "Refuel when flanking alone."
-   }
-  ],
-  "B": [
-   {
-    "id": "tracer",
-    "n": "Tracer",
-    "sub": "Flanker",
-    "m": "d",
-    "mn": {
-     "p": "Kinetic Reload",
-     "e": "Melee hits reload 12 ammo",
-     "c": true
-    },
-    "mj": {
-     "p": "Quantum Entanglement",
-     "e": "Recall grants 50 overhealth and 20 ammo",
-     "c": false
-    },
-    "sw": "Blink Packs if you fight near health packs a lot."
    },
    {
     "id": "venture",
     "n": "Venture",
     "sub": "Flanker",
-    "m": "",
+    "m": "u",
     "mn": {
      "p": "Excavation Exhilaration",
      "e": "Cooldowns refresh 300% faster during ult",
@@ -395,6 +376,25 @@
      "c": false
     },
     "sw": "Covered In Dirt for close-range flanking."
+   }
+  ],
+  "B": [
+   {
+    "id": "tracer",
+    "n": "Tracer",
+    "sub": "Flanker",
+    "m": "",
+    "mn": {
+     "p": "Kinetic Reload",
+     "e": "Melee hits reload 12 ammo",
+     "c": true
+    },
+    "mj": {
+     "p": "Quantum Entanglement",
+     "e": "Recall grants 50 overhealth and 20 ammo",
+     "c": false
+    },
+    "sw": "Blink Packs if you fight near health packs a lot."
    },
    {
     "id": "reaper",
@@ -538,7 +538,7 @@
     "id": "anran",
     "n": "Anran",
     "sub": "Flanker",
-    "m": "u",
+    "m": "",
     "mn": {
      "p": "Smoulder",
      "e": "Ignited enemies burn 1.5s longer",
@@ -572,7 +572,7 @@
     "id": "echo",
     "n": "Echo",
     "sub": "Recon",
-    "m": "d",
+    "m": "",
     "mn": {
      "p": "Partial Scan",
      "e": "Duplicate starts with 30% ultimate charge",
@@ -584,23 +584,6 @@
      "c": false
     },
     "sw": "Full Salvo (2 extra Sticky Bombs) for burst on squishies."
-   },
-   {
-    "id": "soldier-76",
-    "n": "Soldier: 76",
-    "sub": "Specialist",
-    "m": "?",
-    "mn": {
-     "p": "Helix Propulsion",
-     "e": "Helix Rockets fly 50% faster",
-     "c": false
-    },
-    "mj": {
-     "p": "Stim Pack",
-     "e": "Replaces Biotic Field: 30 HP/s, +20% attack speed for 5s",
-     "c": false
-    },
-    "sw": "Full Stride on long rotations or flank routes. Stim Pack gives up Biotic Field's team healing."
    }
   ],
   "D": [
@@ -688,6 +671,23 @@
      "c": false
     },
     "sw": "Deceleration Field against dive; Friction Generators if you rarely slide."
+   },
+   {
+    "id": "soldier-76",
+    "n": "Soldier: 76",
+    "sub": "Specialist",
+    "m": "d",
+    "mn": {
+     "p": "Helix Propulsion",
+     "e": "Helix Rockets fly 50% faster",
+     "c": false
+    },
+    "mj": {
+     "p": "Stim Pack",
+     "e": "Replaces Biotic Field: 30 HP/s, +20% attack speed for 5s",
+     "c": false
+    },
+    "sw": "Full Stride on long rotations or flank routes. Stim Pack gives up Biotic Field's team healing."
    }
   ]
  },
@@ -750,7 +750,7 @@
     "id": "mizuki",
     "n": "Mizuki",
     "sub": "Survivor",
-    "m": "u",
+    "m": "",
     "mn": {
      "p": "Wellspring",
      "e": "Remedy Aura builds 25% faster",
@@ -803,7 +803,7 @@
     "id": "illari",
     "n": "Illari",
     "sub": "Survivor",
-    "m": "?",
+    "m": "",
     "mn": {
      "p": "Summer Solstice",
      "e": "During ult: +20% flight and attack speed, +3s flight",
@@ -926,7 +926,7 @@
     "id": "kiriko",
     "n": "Kiriko",
     "sub": "Medic",
-    "m": "d",
+    "m": "",
     "mn": {
      "p": "Fortune Teller",
      "e": "Kunai hits send a heal to allies",
@@ -943,7 +943,7 @@
     "id": "baptiste",
     "n": "Baptiste",
     "sub": "Tactician",
-    "m": "d",
+    "m": "",
     "mn": {
      "p": "Assault Burst",
      "e": "Regen Burst gives attack speed",
@@ -960,7 +960,7 @@
     "id": "ana",
     "n": "Ana",
     "sub": "Tactician",
-    "m": "d",
+    "m": "",
     "mn": {
      "p": "Speed Serum",
      "e": "Nano gives you and your target speed",
@@ -976,11 +976,11 @@
   ]
  },
  "changes": {
-  "tank": "No tank changed tier. Doomfist posts A-tier numbers since the patch but most sources still have him B. Junker Queen's Carnage went from 7s to 9s on Dec 18; recheck her next week. Ramattra D to C.",
-  "damage": "Shion S to A. Vendetta and Pharah B to A. Tracer A to B. Echo B to C. Genji has S-tier numbers since the patch but only one other source agrees. Anran posts B-level numbers in three sources but stays C until the 7-day view agrees.",
-  "support": "Mizuki B to A. Kiriko B to D. Ana and Baptiste C to D. Wuyang has A-tier numbers since the patch; Illari's have slipped toward C."
+  "tank": "Wrecking Ball D to C. Orisa C to D: about 45% on PC, and the Dec 23 notes confirm less knockback on Javelin Spin. Junker Queen rechecked after the Carnage nerf: still S at about 54%. Doomfist posts A-tier numbers on PC, but most other lists have him lower. Ramattra is close to D.",
+  "damage": "Venture B to A, on a small pick rate of about 2%. Soldier: 76 C to D. Genji still has the best damage win rate on PC (about 53%), but most other lists have him A. Anran stays C; the 7-day view still has her there.",
+  "support": "No support changed tier. Wuyang posts A-tier numbers on PC, but the other lists split between A, B and C. Illari has settled in B."
  },
  "empty": {
-  "S": "No clear S this week. Genji is closest."
+  "S": "Still no clear S. Genji is closest."
  }
 }
