@@ -83,6 +83,8 @@ nav.tabs{display:flex;gap:4px}
 nav.tabs a{font:italic 800 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--mut);text-decoration:none;padding:12px 16px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);background:var(--bg2);min-height:44px;display:flex;align-items:center}
 nav.tabs a[aria-current=page]{background:var(--blue);color:#fff;box-shadow:inset 0 -4px 0 var(--cyan)}
 nav.tabs a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+/* Slanted buttons clip an outer outline, so their ring sits inside. */
+nav.tabs a:focus-visible,.seg button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 section.view{display:none}section.view.on{display:block}
 .band{padding-block:clamp(28px,4vw,56px)}
 .eyebrow{font:italic 800 22px/1 "Barlow Condensed",sans-serif;color:var(--or);text-transform:uppercase;margin-bottom:8px}
