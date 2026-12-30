@@ -1,8 +1,10 @@
 ---
 // Overwatch crew desk (fusionsaint.com/ow). Standalone page with its own look.
 // All hero tiers and perks live in src/data/overwatch/heroes.json; edit that file after a patch.
+// The 5v5/6v6 and rank toggles read src/data/overwatch/rates.json through views.ts.
 // Portraits: public/ow/portraits/<hero id>.webp, from Blizzard's official heroes page (credit line in the footers).
 import heroData from "@/data/overwatch/heroes.json";
+import { VIEWS } from "@/data/overwatch/views";
 import { SITE } from "@/config";
 
 const data = heroData;
@@ -13,7 +15,7 @@ for (const role of ["tank", "damage", "support"] as const) {
   }
 }
 const title = "Overwatch crew desk";
-const description = "Season 6 tier list for all 55 heroes with perk picks, plus competitive PC settings, for 5v5 Role Queue.";
+const description = "Season 6 tier list for all 55 heroes with perk picks, plus competitive PC settings. 5v5 Role Queue first, with 6v6 and rank views.";
 const canonical = new URL("/ow", Astro.site ?? SITE.website).href;
 const ogImage = new URL(SITE.ogImage, Astro.site ?? SITE.website).href;
 ---
@@ -76,6 +78,7 @@ body{background:radial-gradient(1200px 600px at 85% -10%,rgba(47,212,255,.16),tr
 header.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
 .brand{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
 .brand b{color:var(--or)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 nav.tabs{display:flex;gap:4px}
 nav.tabs a{font:italic 800 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--mut);text-decoration:none;padding:12px 16px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);background:var(--bg2);min-height:44px;display:flex;align-items:center}
 nav.tabs a[aria-current=page]{background:var(--blue);color:#fff;box-shadow:inset 0 -4px 0 var(--cyan)}
@@ -120,6 +123,32 @@ section.view{display:none}section.view.on{display:block}
 .seg button{display:inline-flex;align-items:center;font:italic 800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;border:0;color:var(--mut);background:var(--bg2);padding:12px 18px;min-height:44px;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .seg button[aria-pressed=true]{background:var(--rc,var(--or));color:var(--bg)}
 #q{font:16px Inter,sans-serif;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:10px 14px;min-height:44px;flex:1 1 200px;max-width:320px}
+/* view toggles */
+.vt{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:24px}
+.vt .grp{display:flex;flex-direction:column;gap:6px}
+.vt .cap{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.vt .seg{--rc:var(--or)}
+.vt .seg button[aria-pressed=true]{background:var(--or)}
+.vt .seg button:disabled{color:#8296c0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);cursor:not-allowed}
+.vbox{margin-top:16px;background:var(--bg2);border:1px solid rgba(122,170,255,.22);border-left:6px solid var(--or);padding:16px 20px;box-shadow:0 0 26px -12px var(--or)}
+.vbox h2{font-size:28px;color:#fff}
+.vbox p{margin:8px 0 0;max-width:80ch}
+.vbox .src1{color:var(--mut);font-size:14px}
+.vbox .src1 b{color:var(--ink)}
+.mvs{display:grid;gap:10px;margin-top:12px}
+.mvs .ml{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.mvs .mr{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mvs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px;background:var(--panel);color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-left:4px solid var(--tc)}
+.mvs a:hover{background:#1c3878}
+.mvs a b{font:italic 900 18px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.vbox a:focus-visible,.gr a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.mv{font-size:12px;font-weight:800;white-space:nowrap}
+.mv.eq{color:var(--mut)}
+.gr a.moved-u{box-shadow:inset 0 0 0 2px var(--up)}
+.gr a.moved-d{box-shadow:inset 0 0 0 2px var(--dn)}
+.nums{margin-top:12px;font-size:14px;color:var(--mut)}
+.nums b{color:var(--ink)}
+[hidden]{display:none!important}
 .legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--mut);font-size:14px;margin-top:14px;align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .up{color:var(--up)}.dn{color:var(--dn)}.qm{color:var(--or);font-weight:900}
@@ -134,7 +163,7 @@ section.view{display:none}section.view.on{display:block}
 .card:target{outline:3px solid var(--cyan)}
 .ch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
 .ch .n{font-size:24px;font-weight:800}
-.ch .sr{margin-left:auto;color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ch .subr{margin-left:auto;color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
 .pk .lab{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;display:flex;gap:8px;align-items:center}
 .pk .pn{font-weight:800;font-size:18px;margin-top:2px}
@@ -194,13 +223,13 @@ footer{margin-top:48px;padding:22px 0 40px;color:var(--mut);font-size:13px}
 <div class="wrap band">
 <div class="eyebrow">Season 6 · Chasing Shadows</div>
 <h1 class="big">Crew desk</h1>
-<p class="sub">Tiers, perk picks and settings for 5v5 Role Queue on PC, mouse and keyboard. Most nights we queue 3 or 4 with randoms, so the picks lean toward heroes and perks that work without a coordinated team.</p>
-<div class="meta"><span class="chip">Tiers <b>checked Dec 29</b></span><span class="chip">Perks <b>read Dec 21</b></span><span class="chip">Settings <b>checked Dec 18</b></span><span class="chip">Heroes <b>all 55</b></span><span class="chip">Mode <b>5v5 only</b></span></div>
+<p class="sub">Tiers, perk picks and settings for 5v5 Role Queue on PC, mouse and keyboard, with 6v6 and rank views on the Heroes page. Most nights we queue 3 or 4 with randoms, so the picks lean toward heroes and perks that work without a coordinated team.</p>
+<div class="meta"><span class="chip">Tiers <b>checked Dec 29</b></span><span class="chip">Perks <b>read Dec 21</b></span><span class="chip">Settings <b>checked Dec 18</b></span><span class="chip">Heroes <b>all 55</b></span><span class="chip">This board <b>5v5, all ranks</b></span><span class="chip">6v6 and rank views <b>read Dec 30</b></span></div>
 <div class="board" id="board"></div>
 </div>
 <div class="wrap">
 <div class="tiles">
-<a class="tile" href="#heroes"><h3>Heroes</h3><p>All 55 heroes from S to D by role, with the minor and major perk to take and when to swap.</p></a>
+<a class="tile" href="#heroes"><h3>Heroes</h3><p>All 55 heroes from S to D by role, with the minor and major perk to take and when to swap. Toggle 6v6, Gold, Diamond or Grandmaster to see who moves.</p></a>
 <a class="tile" href="#settings"><h3>Settings</h3><p>Audio, video and controls for a competitive PC setup, with the five changes that matter most.</p></a>
 </div>
 <div class="note" id="hubchanges"><h3>Since the Dec 22 check</h3></div>
@@ -212,11 +241,27 @@ footer{margin-top:48px;padding:22px 0 40px;color:var(--mut);font-size:13px}
 <section class="view" id="v-heroes">
 <div class="slash" id="hslash" style="margin-top:22px"></div>
 <div class="wrap band">
-<div class="eyebrow">Season 6 · 5v5 Role Queue</div>
+<div class="eyebrow">Season 6 · <span id="vname">5v5 Role Queue</span></div>
 <h1 class="big">Heroes and perks</h1>
-<p class="sub">The whole tier list at a glance, then every hero's perk picks. Tap a hero to jump to its card. Tiers rechecked Dec 29 against patch notes through Dec 23.</p>
+<p class="sub">The whole tier list at a glance, then every hero's perk picks. Tap a hero to jump to its card. The 5v5 all-ranks tiers were rechecked Dec 29 against patch notes through Dec 23.</p>
+<div class="vt">
+<div class="grp"><span class="cap" id="cap-mode">Mode</span>
+<div class="seg" role="group" aria-labelledby="cap-mode">
+<button type="button" data-mode="5v5" aria-pressed="true">5v5</button>
+<button type="button" data-mode="6v6" aria-pressed="false">6v6</button>
+</div></div>
+<div class="grp"><span class="cap" id="cap-rank">Rank</span>
+<div class="seg" role="group" aria-labelledby="cap-rank" aria-describedby="vwhy">
+<button type="button" data-rank="all" aria-pressed="true">All ranks</button>
+<button type="button" data-rank="gold" aria-pressed="false">Gold</button>
+<button type="button" data-rank="diamond" aria-pressed="false">Diamond</button>
+<button type="button" data-rank="grandmaster" aria-pressed="false">Grandmaster</button>
+</div></div>
+</div>
+<div class="vbox" id="vbox"></div>
+<p class="sr" id="vlive" role="status"></p>
 <div class="ctrl">
-<div class="seg" role="group" aria-label="Role">
+<div class="seg" id="roleseg" role="group" aria-label="Role">
 <button type="button" id="r-all" data-r="all" aria-pressed="true">All</button>
 <button type="button" id="r-tank" data-r="tank" aria-pressed="false" style="--rc:var(--tank)"><span class="ri sm" data-ri="tank"></span>&nbsp;Tank</button>
 <button type="button" id="r-damage" data-r="damage" aria-pressed="false" style="--rc:var(--damage)"><span class="ri sm" data-ri="damage"></span>&nbsp;Damage</button>
@@ -224,13 +269,16 @@ footer{margin-top:48px;padding:22px 0 40px;color:var(--mut);font-size:13px}
 </div>
 <input id="q" type="search" placeholder="Find a hero or perk" aria-label="Find a hero or perk" autocomplete="off">
 </div>
-<div class="legend"><span><span class="up">▲</span> up since the Dec 22 check</span><span><span class="dn">▼</span> down</span><span><span class="qm">?</span> tier split in the data</span><span><span class="pill">CLOSE</span> close call with the runner-up perk</span></div>
+<div class="legend" id="hlegend"></div>
 <div class="glance" id="glance"></div>
 <div id="roles"></div>
 <p id="none">No hero or perk matches that search.</p>
 <div class="fine">
 <p><b>Tiers:</b> all 55 rechecked Dec 29. A hero moved only when Blizzard's PC win rates since the latest patch (Americas and Europe, all ranks) and three of four other views agreed: Blizzard's Gold rates, Overwatch Stats 7-day (Dec 23 to 29), Counterwatch and WinCon. Each site grades on its own scale, so agreement means the hero sits level with that tier's heroes there. Three is one more than last time, because holiday-week numbers can be noisy. Only Counterwatch collects its own matches; the rest build on Blizzard's rates.</p>
 <p><b>Perks:</b> 3 to 6 sources per hero: owperks community votes, OWCS pro pick shares (OWTICS), Overlab, didithrow, Mobalytics, Dexerto and hero guides. No site publishes perk win rates, so these are consensus picks, not proven best. Read Dec 21, 2026; crew edits Dec 22. No perk changes in the patch notes through Dec 23. C and D perks read Dec 22, mostly from two sources (owperks votes and OWTICS pro shares), so treat them as thinner.</p>
+<p><b>Rank views (5v5):</b> Blizzard's own win rates for PC Competitive Role Queue since the latest patch, read Dec 30, 2026, and nothing else, so every rank tier is single source. A hero starts on its all-ranks tier. It moves only when its win rate at that rank is a point or more away from its all-ranks rate, Americas and Europe shifted the same way, and both land in another tier: S from 53.5%, A from 51.5%, B from 49.5%, C from 48%, D below. It goes only as far as both regions support. Blizzard doesn't publish match counts, and high ranks have far fewer games. Diamond is here as the midpoint between Gold and Grandmaster, and Blizzard counts Champion in with Grandmaster.</p>
+<p><b>6v6 view:</b> Counterwatch only, Ranked matches from its app users, Dec 19 to Dec 30, 2026 (after the Dec 18 6v6 balance patch), all ranks. It doesn't split Open Queue from Role Queue. The tiers are its own cutoffs: S from 53%, A from 51.5%, B from 50%, C from 48.5%, and D below that (its D and F together). Blizzard publishes no 6v6 rates.</p>
+<p><b>No 6v6 by rank:</b> Counterwatch greys out Diamond and Grandmaster for this patch because it has too few matches. It does show Gold, but the margin there is about 2 to 4 points for most heroes, wider than the gap between tiers.</p>
 
 </div>
 <footer>Fan-made crew site, free and non-commercial. Not affiliated with or endorsed by Blizzard Entertainment. Hero portraits ©Blizzard Entertainment, Inc. All rights reserved. Overwatch is a trademark or registered trademark of Blizzard Entertainment, Inc., in the U.S. and/or other countries.</footer>
@@ -375,7 +423,7 @@ footer{margin-top:48px;padding:22px 0 40px;color:var(--mut);font-size:13px}
 </section>
 </main>
 
-<script is:inline define:vars={{ D: data, P: portraits }}>
+<script is:inline define:vars={{ D: data, P: portraits, V: VIEWS }}>
 {
 const ROLES = [["tank","Tank"],["damage","Damage"],["support","Support"]];
 const TC = {S:"var(--s)",A:"var(--a)",B:"var(--b)",C:"var(--c)",D:"var(--d)"};
@@ -391,17 +439,35 @@ const slug = n => n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").re
 document.querySelectorAll("[data-ri]").forEach(e => { e.innerHTML = ICON[e.dataset.ri]; });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const marks = m => [...m].map(x => x==="u"?'<span class="up" title="Up since Dec 22">▲</span>':x==="d"?'<span class="dn" title="Down since Dec 22">▼</span>':x==="?"?'<span class="qm" title="Tier split in the data">?</span>':"").join("");
+const VN = {"5v5-all":"5v5 Role Queue","5v5-gold":"5v5 Role Queue, Gold","5v5-diamond":"5v5 Role Queue, Diamond","5v5-grandmaster":"5v5 Role Queue, Grandmaster and Champion","6v6-all":"6v6, all ranks"};
+let mode = "5v5", rank = "all";
+const view = () => mode==="6v6" ? V["6v6"] : rank==="all" ? null : V[rank];
+const row = h => { const v = view(); return v ? v[h.id] : null; };
+// Tier lists for the view on screen. The landing view is heroes.json as written; the others sort by win rate.
+function tiers(r){
+  const v = view();
+  if(!v) return D[r];
+  const all = TIERS.flatMap(t => D[r][t]);
+  return Object.fromEntries(TIERS.map(t => [t, all.filter(h => v[h.id].t===t).sort((a,b) => v[b.id].w - v[a.id].w)]));
+}
+const moved = x => x.mv==="u" ? `<span class="mv up">▲ from ${x.from}</span>` : x.mv==="d" ? `<span class="mv dn">▼ from ${x.from}</span>` : x.mv==="~" ? `<span class="mv eq">≈ ${x.from} in 5v5</span>` : "";
+const badge = h => { const x = row(h); return x ? moved(x) + (x.q ? ' <span class="qm" title="Thin or split data">?</span>' : "") : marks(h.m); };
 const perk = (lab,p) => `<div class="pk"><div class="lab">${lab}${p.c?'<span class="pill">CLOSE</span>':""}</div><div class="pn">${esc(p.p)}</div><div class="pe">${esc(p.e)}</div></div>`;
-const card = (h,r) => `<article class="card" id="h-${slug(h.n)}" data-s="${esc((h.n+" "+h.sub+" "+h.mn.p+" "+h.mj.p+" "+h.sw).toLowerCase())}"><div class="ch">${av(h.n,r)}${ri(r,true)}<span class="n">${esc(h.n)}</span>${marks(h.m)}<span class="sr">${esc(h.sub)}</span></div><div class="perks">${perk("Minor",h.mn)}${perk("Major",h.mj)}</div><div class="sw"><b>Swap:</b> ${esc(h.sw)}</div></article>`;
+const card = (h,r) => `<article class="card" id="h-${slug(h.n)}" data-s="${esc((h.n+" "+h.sub+" "+h.mn.p+" "+h.mj.p+" "+h.sw).toLowerCase())}"><div class="ch">${av(h.n,r)}${ri(r,true)}<span class="n">${esc(h.n)}</span>${badge(h)}<span class="subr">${esc(h.sub)}</span></div><div class="perks">${perk(mode==="6v6"?"Minor, 5v5 pick":"Minor",h.mn)}${perk(mode==="6v6"?"Major, 5v5 pick":"Major",h.mj)}</div><div class="sw"><b>Swap:</b> ${esc(h.sw)}</div>${nums(h)}</article>`;
+const nums = h => { const x = row(h); return x ? `<div class="nums">${x.note?`<b>6v6 perk change:</b> ${esc(x.note)}<br>`:""}${esc(x.line)}</div>` : ""; };
 
 // heroes view
 const roles = document.getElementById("roles");
-roles.innerHTML = ROLES.map(([r,label]) => {
-  const n = TIERS.reduce((a,t)=>a+D[r][t].length,0);
-  return `<div class="role" data-role="${r}" style="--rc:var(--${r})"><div class="rolehead">${ri(r)}<h2 style="color:var(--${r})">${label}</h2><span class="cnt">${n} heroes</span></div>` +
-  TIERS.map(t => `<div class="tier" style="--tc:${TC[t]}"><div class="tl">${t}</div><div class="cards">${D[r][t].length?D[r][t].map(h=>card(h,r)).join(""):`<div class="empty">${esc(D.empty[t]||"None this week.")}</div>`}</div></div>`).join("") +
-  `<div class="changes"><h3>Since the Dec 22 check</h3><p>${esc(D.changes[r])}</p></div></div>`;
-}).join("");
+const noneHere = t => esc((!view() && D.empty[t]) || "None in this view.");
+function drawRoles(){
+  roles.innerHTML = ROLES.map(([r,label]) => {
+    const T = tiers(r);
+    const n = TIERS.reduce((a,t)=>a+T[t].length,0);
+    return `<div class="role" data-role="${r}" style="--rc:var(--${r})"><div class="rolehead">${ri(r)}<h2 style="color:var(--${r})">${label}</h2><span class="cnt">${n} heroes${view()?` · ${esc(VN[mode+"-"+rank])} · single source`:""}</span></div>` +
+    TIERS.map(t => `<div class="tier" style="--tc:${TC[t]}"><div class="tl">${t}</div><div class="cards">${T[t].length?T[t].map(h=>card(h,r)).join(""):`<div class="empty">${noneHere(t)}</div>`}</div></div>`).join("") +
+    (view() ? "" : `<div class="changes"><h3>Since the Dec 22 check</h3><p>${esc(D.changes[r])}</p></div>`) + `</div>`;
+  }).join("");
+}
 
 let role = "all";
 const q = document.getElementById("q");
@@ -418,7 +484,7 @@ function apply(){
       const em = t.querySelector(".empty"); if(em) em.hidden = !!s;
       t.hidden = s ? !tAny : false; if(tAny || (!s && em)) any = true;
     });
-    el.querySelector(".changes").hidden = !!s;
+    const ch = el.querySelector(".changes"); if(ch) ch.hidden = !!s;
     el.hidden = !okRole || (s && !any);
   });
   document.querySelectorAll(".role-g").forEach(g => g.hidden = (role!=="all" && g.dataset.role!==role) || !!s);
@@ -426,21 +492,68 @@ function apply(){
   slash.style.setProperty("--role", role==="all" ? "var(--or)" : `var(--${role})`);
   try{ localStorage.setItem("ow-role", role); }catch(e){}
 }
-document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll("#roleseg button").forEach(b => b.addEventListener("click", () => {
   role = b.dataset.r;
-  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x===b?"true":"false"));
+  document.querySelectorAll("#roleseg button").forEach(x => x.setAttribute("aria-pressed", x===b?"true":"false"));
   apply();
 }));
 q.addEventListener("input", apply);
 try{ const r = localStorage.getItem("ow-role"); if(r) document.getElementById("r-"+r)?.click(); }catch(e){}
-apply();
 
 // tier list at a glance
-document.getElementById("glance").innerHTML = ROLES.map(([r,label]) => `<div class="gl role-g" data-role="${r}" style="--rc:var(--${r})"><h3>${ri(r)}${label}</h3>` +
-  TIERS.map(t => `<div class="gr" style="--tc:${TC[t]}"><div class="tlm">${t}</div><div class="hs">${D[r][t].length ? D[r][t].map(h => `<a href="#h-${slug(h.n)}" data-jump="h-${slug(h.n)}">${av(h.n,r,TC[t])}${esc(h.n)} ${marks(h.m)}</a>`).join("") : `<span class="none">${esc(D.empty[t]||"None")}</span>`}</div></div>`).join("") + `</div>`).join("");
-document.getElementById("glance").addEventListener("click", e => { const a = e.target.closest("a[data-jump]"); if(!a) return; e.preventDefault(); if(role!=="all") document.getElementById("r-all").click(); if(q.value){ q.value=""; apply(); } document.getElementById(a.dataset.jump).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); });
+const drawGlance = () => { document.getElementById("glance").innerHTML = ROLES.map(([r,label]) => `<div class="gl role-g" data-role="${r}" style="--rc:var(--${r})"><h3>${ri(r)}${label}</h3>` +
+  TIERS.map(t => `<div class="gr" style="--tc:${TC[t]}"><div class="tlm">${t}</div><div class="hs">${tiers(r)[t].length ? tiers(r)[t].map(h => `<a href="#h-${slug(h.n)}" data-jump="h-${slug(h.n)}"${row(h) && "ud".includes(row(h).mv||"-") ? ` class="moved-${row(h).mv}"` : ""}>${av(h.n,r,TC[t])}<span>${esc(h.n)} ${badge(h)}</span></a>`).join("") : `<span class="none">${noneHere(t)}</span>`}</div></div>`).join("") + `</div>`).join(""); };
 
-apply();
+// what the view rests on, and who moves in it
+const ABOUT = {
+  "5v5-all": ["The crew list", "5v5 Role Queue, all ranks: the list we play from. Flip a toggle to see which heroes move and how far.", ""],
+  "5v5-gold": ["5v5 in Gold", "", "Blizzard win rates, PC Competitive Role Queue, since the latest patch"],
+  "5v5-diamond": ["5v5 in Diamond", "", "Blizzard win rates, PC Competitive Role Queue, since the latest patch"],
+  "5v5-grandmaster": ["5v5 in Grandmaster and Champion", "", "Blizzard win rates, PC Competitive Role Queue, since the latest patch. Fewer games up here, so read it as a lean"],
+  "6v6-all": ["6v6, all ranks", "", "Counterwatch, Ranked matches from its app users, Dec 19 to 30"],
+};
+const LEG = {
+  up5: '<span><span class="up">▲</span> up since the Dec 22 check</span><span><span class="dn">▼</span> down</span><span><span class="qm">?</span> tier split in the data</span>',
+  rank: '<span><span class="up">▲</span> higher than on the all-ranks list</span><span><span class="dn">▼</span> lower</span><span><span class="qm">?</span> Americas and Europe 3+ points apart, or picked under 3%</span>',
+  mode: '<span><span class="up">▲</span> stronger in 6v6 than 5v5</span><span><span class="dn">▼</span> weaker</span><span><span class="mv eq">≈</span> other tier, but its win rate barely changes with the mode: the sites grade differently</span>',
+  close: '<span><span class="pill">CLOSE</span> close call with the runner-up perk</span>',
+};
+const plural = n => `${n} ${n===1?"hero":"heroes"}`;
+function drawAbout(){
+  const key = mode+"-"+rank, [title,text,src] = ABOUT[key], v = view();
+  const list = v ? ROLES.flatMap(([r]) => TIERS.flatMap(t => D[r][t])) : [];
+  // Biggest jumps first.
+  const far = h => Math.abs(TIERS.indexOf(v[h.id].from) - TIERS.indexOf(v[h.id].t));
+  const pick = k => list.filter(h => v[h.id].mv===k).sort((a,b) => far(b)-far(a));
+  const up = pick("u"), down = pick("d"), same = pick("~");
+  const line = !v ? text
+    : up.length+down.length===0 ? (rank==="gold" ? "No hero changes tier. Win rates in Gold sit almost on top of the all-ranks ones, so the crew list already is the Gold list." : "No hero changes tier here.")
+    : mode==="6v6" ? `${plural(up.length+down.length)} are clearly stronger or weaker than in 5v5. Another ${same.length} sit in a different tier mostly because this site grades differently, so those show ≈ instead of an arrow.`
+    : `${plural(up.length+down.length)} change tier from the all-ranks list.`;
+  const chips = (lab,cls,hs) => hs.length ? `<div><span class="ml ${cls}">${lab}</span><div class="mr">${hs.map(h => { const x = v[h.id]; return `<a href="#h-${slug(h.n)}" data-jump="h-${slug(h.n)}" style="--tc:${TC[x.t]}">${esc(h.n)} <b>${x.from} to ${x.t}</b>${x.q?'<span class="qm" title="Thin or split data">?</span>':""}</a>`; }).join("")}</div></div>` : "";
+  document.getElementById("vbox").innerHTML = `<h2>${title}</h2><p>${line}</p>` +
+    (up.length+down.length ? `<div class="mvs">${chips("▲ Stronger here","up",up)}${chips("▼ Weaker here","dn",down)}</div>` : "") +
+    (src ? `<p class="src1"><b>Single source:</b> ${src}. Checked Dec 30, 2026.</p>` : "") +
+    (mode==="6v6" ? '<p class="src1"><b>Perks are the 5v5 picks.</b> No source ranks perks for 6v6. Cards say where 6v6 makes a listed perk weaker (patch notes, Dec 8).</p>' : "") +
+    `<p class="src1" id="vwhy">${mode==="6v6" ? "<b>Rank is off in 6v6:</b> since the Dec 18 patch there are too few tracked 6v6 matches per rank to grade heroes fairly." : ""}</p>`;
+  document.getElementById("vwhy").hidden = mode!=="6v6";
+  document.getElementById("vname").textContent = VN[key];
+  document.getElementById("hlegend").innerHTML = (!v ? LEG.up5 : mode==="6v6" ? LEG.mode : LEG.rank) + LEG.close;
+  return `${title}. ${line}`;
+}
+function draw(say){
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode===mode)));
+  document.querySelectorAll("[data-rank]").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.rank===rank)); b.disabled = mode==="6v6" && b.dataset.rank!=="all"; });
+  const msg = drawAbout();
+  drawRoles(); drawGlance(); apply();
+  if(say) document.getElementById("vlive").textContent = msg;
+}
+document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { mode = b.dataset.mode; if(mode==="6v6") rank = "all"; draw(true); }));
+document.querySelectorAll("[data-rank]").forEach(b => b.addEventListener("click", () => { rank = b.dataset.rank; draw(true); }));
+const jump = e => { const a = e.target.closest("a[data-jump]"); if(!a) return; e.preventDefault(); if(role!=="all") document.getElementById("r-all").click(); if(q.value){ q.value=""; apply(); } document.getElementById(a.dataset.jump).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); };
+document.getElementById("glance").addEventListener("click", jump);
+document.getElementById("vbox").addEventListener("click", jump);
+draw(false);
 
 // hub board: top three per role, best tier first
 document.getElementById("board").innerHTML = ROLES.map(([r,label]) => {
